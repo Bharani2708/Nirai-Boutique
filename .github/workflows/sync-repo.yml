@@ -1,0 +1,28 @@
+name: Sync to Another GitHub Account
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout source code
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Push to destination repository
+        env:
+          TOKEN: ${{ secrets.TARGET_REPO_TOKEN }}
+        run: |
+          git config user.name "GitHub Actions"
+          git config user.email "actions@github.com"
+
+          git remote add destination \
+            https://x-access-token:${TOKEN}@github.com/SECOND_ACCOUNT/SECOND_REPO.git
+
+          git push destination HEAD:main --force
