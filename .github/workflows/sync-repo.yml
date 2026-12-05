@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - main
+  workflow_dispatch:
 
 jobs:
   sync:
@@ -19,10 +20,16 @@ jobs:
         env:
           TOKEN: ${{ secrets.TARGET_REPO_TOKEN }}
         run: |
+          if [ -z "$TOKEN" ]; then
+            echo "Error: TARGET_REPO_TOKEN secret is not set in repository settings."
+            exit 1
+          fi
+
           git config user.name "GitHub Actions"
           git config user.email "actions@github.com"
 
+          git remote remove destination 2>/dev/null || true
           git remote add destination \
-            https://x-access-token:${TOKEN}@github.com/SECOND_ACCOUNT/SECOND_REPO.git
+            https://x-access-token:${TOKEN}@github.com/tarun33333/Boutique.git
 
           git push destination HEAD:main --force
