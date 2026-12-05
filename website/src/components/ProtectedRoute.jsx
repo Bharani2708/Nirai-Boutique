@@ -11,7 +11,7 @@ export function ProtectedRoute({ children }) {
         <div className="container" style={{ textAlign: 'center', paddingBlock: '5rem' }}>
           <span className="eyebrow">Authenticating Session</span>
           <p style={{ fontFamily: 'var(--font-serif)', fontSize: '1.5rem', marginTop: '0.6rem' }}>
-            Restoring your Vetrii Boutique profile…
+            Restoring your Nirai Boutique profile…
           </p>
         </div>
       </section>

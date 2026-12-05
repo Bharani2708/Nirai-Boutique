@@ -6,7 +6,7 @@ export function Footer() {
       <div className="container">
         <div className="footer-compact-top">
           <div>
-            <h3 className="footer-brand">Vetrii Boutique</h3>
+            <h3 className="footer-brand">Nirai Boutique</h3>
             <p className="footer-desc">
               Handcrafted Indian fine jewellery · WhatsApp ordering &amp; parcel dispatch.
             </p>
@@ -21,7 +21,7 @@ export function Footer() {
         </div>
 
         <div className="footer-bottom">
-          <span>© 2026 Vetrii Boutique · Handcrafted in India.</span>
+          <span>© 2026 Nirai Boutique · Handcrafted in India.</span>
           <span>WhatsApp Concierge · Pan-India Parcel</span>
         </div>
       </div>

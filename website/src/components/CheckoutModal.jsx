@@ -195,7 +195,7 @@ function CheckoutModalInner({
             </h2>
 
             <p className="confirm-subtitle">
-              Your order is saved to your <strong>Vetrii Boutique</strong> account. Send your order
+              Your order is saved to your <strong>Nirai Boutique</strong> account. Send your order
               details on <strong>WhatsApp</strong> below for quick verification and parcel dispatch.
             </p>
 

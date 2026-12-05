@@ -24,7 +24,7 @@ export function AdminLayout({ onLock, children }) {
           <div className="admin-brand">
             {!collapsed && (
               <div className="admin-brand-copy">
-                <h1 className="admin-brand-title">Vetrii Boutique</h1>
+                <h1 className="admin-brand-title">Nirai Boutique</h1>
                 <div className="admin-brand-sub">Indian Jewellery Admin</div>
               </div>
             )}

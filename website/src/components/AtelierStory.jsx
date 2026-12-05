@@ -8,7 +8,7 @@ export function AtelierStory({ atelierImage, onExploreRings }) {
           {atelierImage ? (
             <img
               src={atelierImage}
-              alt="Vetrii Boutique Indian goldsmith workbench with 18k gold bangles, tools, and freshwater pearls"
+              alt="Nirai Boutique Indian goldsmith workbench with 18k gold bangles, tools, and freshwater pearls"
               decoding="async"
             />
           ) : (
@@ -24,7 +24,7 @@ export function AtelierStory({ atelierImage, onExploreRings }) {
             Crafted in India, <em>Meant to Become</em> Your Family Heirloom.
           </h2>
           <p className="story-body">
-            At Vetrii Boutique, every bangle, necklace, ring, and pair of earrings is thoughtfully
+            At Nirai Boutique, every bangle, necklace, ring, and pair of earrings is thoughtfully
             shaped by skilled Indian karigars. Combining timeless Indian artistry with clean
             modern silhouettes, we dispatch each piece across India with direct WhatsApp
             support and uploaded parcel transport bills.

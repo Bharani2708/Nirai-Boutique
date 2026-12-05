@@ -5,7 +5,7 @@ import { adminFetch } from '../utils/adminApi'
 export function SettingsAdminPage({ onShowToast }) {
   const [form, setForm] = useState({
     whatsappNumber: '',
-    storeName: 'Vetrii Boutique',
+    storeName: 'Nirai Boutique',
     complimentaryShippingThreshold: 450,
     standardShippingFee: 25,
   })
@@ -20,7 +20,7 @@ export function SettingsAdminPage({ onShowToast }) {
         if (active && data.settings) {
           setForm({
             whatsappNumber: data.settings.whatsappNumber || '',
-            storeName: data.settings.storeName || 'Vetrii Boutique',
+            storeName: data.settings.storeName || 'Nirai Boutique',
             complimentaryShippingThreshold: data.settings.complimentaryShippingThreshold ?? 450,
             standardShippingFee: data.settings.standardShippingFee ?? 25,
           })

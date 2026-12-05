@@ -17,7 +17,7 @@ export function HeroSection({ heroImage, featuredProduct, onExplore, onOpenFeatu
         <div className="hero-copy">
           <div className="hero-edition-pill">
             <SparklesIcon size={14} />
-            <span>Vetrii Boutique · Handcrafted Indian Jewellery</span>
+            <span>Nirai Boutique · Handcrafted Indian Jewellery</span>
           </div>
 
           <h1 className="hero-title">
@@ -80,7 +80,7 @@ export function HeroSection({ heroImage, featuredProduct, onExplore, onOpenFeatu
             {heroImage ? (
               <img
                 src={heroImage}
-                alt="Vetrii Boutique handcrafted Indian fine jewellery featuring gold bangles, necklaces, and rings"
+                alt="Nirai Boutique handcrafted Indian fine jewellery featuring gold bangles, necklaces, and rings"
               />
             ) : (
               <div className="media-placeholder">Loading featured jewellery…</div>

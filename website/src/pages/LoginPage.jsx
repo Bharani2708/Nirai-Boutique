@@ -60,7 +60,7 @@ export function LoginPage({ onShowToast, onTriggerCheckout }) {
     setSubmitting(true)
     try {
       await register(registerForm)
-      onShowToast?.('Welcome to Vetrii Boutique — Account created')
+      onShowToast?.('Welcome to Nirai Boutique — Account created')
       if (redirectTarget === 'checkout') {
         navigate('/', { replace: true })
         onTriggerCheckout?.()
@@ -81,9 +81,9 @@ export function LoginPage({ onShowToast, onTriggerCheckout }) {
       <div className="container auth-container">
         <div className="auth-card">
           <div style={{ textAlign: 'center', marginBottom: '2rem' }}>
-            <span className="eyebrow">Vetrii Boutique · Client Account</span>
+            <span className="eyebrow">Nirai Boutique · Client Account</span>
             <h1 className="page-title" style={{ marginTop: '0.45rem' }}>
-              {mode === 'login' ? 'Sign In to Vetrii Boutique' : 'Create Client Account'}
+              {mode === 'login' ? 'Sign In to Nirai Boutique' : 'Create Client Account'}
             </h1>
             <p className="page-subtitle" style={{ marginInline: 'auto' }}>
               {redirectTarget === 'checkout'

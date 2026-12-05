@@ -80,7 +80,7 @@ export function CategoryEditorial({ media = {}, products = [] }) {
               <h2 className="section-title">Bangles, Necklaces, Rings &amp; Drops</h2>
             </div>
             <p className="section-subtitle">
-              Every piece at Vetrii Boutique is crafted for daily grace, festive celebrations, and
+              Every piece at Nirai Boutique is crafted for daily grace, festive celebrations, and
               effortless Indian styling.
             </p>
           </div>

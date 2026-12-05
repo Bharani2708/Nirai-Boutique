@@ -33,9 +33,9 @@ export function AdminUnlockPage({ onUnlock }) {
         </div>
 
         <div style={{ textAlign: 'center', marginBottom: '1.75rem' }}>
-          <span className="eyebrow">Vetrii Boutique · Restricted Access</span>
+          <span className="eyebrow">Nirai Boutique · Restricted Access</span>
           <h1 style={{ fontFamily: 'var(--font-serif)', fontSize: '2.2rem', fontWeight: 600, margin: '0.35rem 0 0.4rem' }}>
-            Vetrii Boutique Admin
+            Nirai Boutique Admin
           </h1>
           <p style={{ color: 'var(--ink-secondary)', fontSize: '0.88rem', margin: 0 }}>
             Enter the administrator password to manage jewelry products, orders, parcel bills, and WhatsApp settings.

@@ -18,7 +18,7 @@ export function buildWhatsAppOrderUrl(order, rawWhatsappNumber) {
   )
 
   const lines = [
-    `*VETRII BOUTIQUE — NEW ORDER*`,
+    `*NIRAI BOUTIQUE — NEW ORDER*`,
     `Order Ref: *${order.orderNumber}*`,
     ``,
     `*Client Details:*`,

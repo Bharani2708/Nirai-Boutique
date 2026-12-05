@@ -37,7 +37,7 @@ app.use(express.urlencoded({ extended: true, limit: process.env.JSON_BODY_LIMIT 
 app.get('/api/health', (_req, res) => {
   res.json({
     status: 'ok',
-    brand: process.env.STORE_NAME || 'Vetrii Boutique',
+    brand: process.env.STORE_NAME || 'Nirai Boutique',
     storage: getStorageMode(),
   });
 });
@@ -52,7 +52,7 @@ app.get('/api/config', async (_req, res) => {
   try {
     const settings = await getStoreSettings();
     res.json({
-      storeName: settings.storeName || process.env.STORE_NAME || 'Vetrii Boutique',
+      storeName: settings.storeName || process.env.STORE_NAME || 'Nirai Boutique',
       whatsappNumber: settings.whatsappNumber || process.env.WHATSAPP_NUMBER || '919876543210',
       currencySymbol: settings.currencySymbol || process.env.CURRENCY_SYMBOL || '₹',
       complimentaryShippingThreshold: Number(settings.complimentaryShippingThreshold ?? 450),
@@ -148,7 +148,7 @@ app.post('/api/newsletter', async (req, res) => {
     res.status(201).json({
       message: existing
         ? 'You are already part of our Private Atelier Circle.'
-        : 'Welcome to the Maison Sélène Private Atelier Circle.',
+        : 'Welcome to the Nirai Boutique Private Atelier Circle.',
     });
   } catch (err) {
     console.error('Error subscribing to newsletter:', err);
@@ -163,7 +163,7 @@ app.use('/api/admin', adminRoutes);
 initDatabase()
   .then(() => {
     app.listen(PORT, () => {
-      console.log(`Vetrii Boutique API listening on http://localhost:${PORT}`);
+      console.log(`Nirai Boutique API listening on http://localhost:${PORT}`);
     });
   })
   .catch((err) => {

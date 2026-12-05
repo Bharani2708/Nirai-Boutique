@@ -5,7 +5,7 @@ async function getStoreSettings() {
   if (!doc) {
     doc = await StoreSettings.create({
       key: 'default',
-      storeName: process.env.STORE_NAME || 'Vetrii Boutique',
+      storeName: process.env.STORE_NAME || 'Nirai Boutique',
       whatsappNumber: process.env.WHATSAPP_NUMBER || '919876543210',
       currencySymbol: process.env.CURRENCY_SYMBOL || '₹',
       complimentaryShippingThreshold: Number(process.env.COMPLIMENTARY_SHIPPING_THRESHOLD || 450),

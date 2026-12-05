@@ -127,7 +127,7 @@ export function OrdersPage({ storeConfig }) {
       <div className="container">
         <div className="page-header-row">
           <div>
-            <span className="eyebrow">Vetrii Boutique · Client Account</span>
+            <span className="eyebrow">Nirai Boutique · Client Account</span>
             <h1 className="page-title">Order History &amp; Live Tracking</h1>
             <p className="page-subtitle">
               {selectedOrder
@@ -219,7 +219,7 @@ export function OrdersPage({ storeConfig }) {
 
                 {isCancelled ? (
                   <div className="error-banner" style={{ marginBlock: '1.25rem' }}>
-                    This order has been cancelled. Contact Vetrii Boutique on WhatsApp if you need assistance.
+                    This order has been cancelled. Contact Nirai Boutique on WhatsApp if you need assistance.
                   </div>
                 ) : (
                   <div className="tracking-stepper">

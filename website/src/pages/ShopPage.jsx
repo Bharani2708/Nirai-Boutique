@@ -388,7 +388,7 @@ export function ShopPage({
             )}
 
             {loading ? (
-              <div className="shop-empty-card">Loading Vetrii Boutique jewellery catalog…</div>
+              <div className="shop-empty-card">Loading Nirai Boutique jewellery catalog…</div>
             ) : filteredProducts.length === 0 ? (
               <div className="shop-empty-card">
                 <p style={{ fontFamily: 'var(--font-serif)', fontSize: '1.65rem', margin: '0 0 0.5rem' }}>

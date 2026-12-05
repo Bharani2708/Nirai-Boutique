@@ -3,7 +3,7 @@ const mongoose = require('mongoose');
 const StoreSettingsSchema = new mongoose.Schema(
   {
     key: { type: String, required: true, unique: true, default: 'default' },
-    storeName: { type: String, default: 'Vetrii Boutique', trim: true },
+    storeName: { type: String, default: 'Nirai Boutique', trim: true },
     whatsappNumber: { type: String, required: true, trim: true },
     currencySymbol: { type: String, default: '₹', trim: true },
     complimentaryShippingThreshold: { type: Number, default: 450, min: 0 },

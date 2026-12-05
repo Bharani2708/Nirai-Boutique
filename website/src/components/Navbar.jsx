@@ -41,7 +41,7 @@ export function Navbar({
             <DiamondIcon size={18} />
           </span>
           <span className="brand-text">
-            <span className="brand-wordmark-main">Vetrii Boutique</span>
+            <span className="brand-wordmark-main">Nirai Boutique</span>
             <span className="brand-wordmark-sub">Indian Fine Jewellery</span>
           </span>
         </Link>
