@@ -15,6 +15,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
+          persist-credentials: false
 
       - name: Push to destination repository
         env:
@@ -30,6 +31,6 @@ jobs:
 
           git remote remove destination 2>/dev/null || true
           git remote add destination \
-            https://x-access-token:${TOKEN}@github.com/Bharani2708/Nirai-Boutique.git
+            "https://x-access-token:${TOKEN}@github.com/Bharani2708/Nirai-Boutique.git"
 
           git push destination HEAD:main --force
