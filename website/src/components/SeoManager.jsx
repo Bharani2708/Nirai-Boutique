@@ -102,7 +102,7 @@ export function SeoManager({ products = [] }) {
     const params = new URLSearchParams(location.search)
     const category = PATH_TO_CATEGORY[pathname] || params.get('category') || ''
 
-    let title = 'Nirai Boutique — Handcrafted Indian Fine Jewellery | Bangles, Necklaces & Rings'
+    let title = 'Nirai Boutique — Official Store | Handcrafted Indian Fine Jewellery'
     let description =
       'Shop Nirai Boutique for handcrafted Indian fine jewellery — 18k gold-plated bangles, medallion necklaces, sculpted rings, and freshwater pearl earrings with Pan-India parcel delivery.'
     let robots = INDEX_ROBOTS

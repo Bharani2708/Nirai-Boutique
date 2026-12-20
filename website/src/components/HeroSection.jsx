@@ -21,13 +21,13 @@ export function HeroSection({ heroImage, featuredProduct, onExplore, onOpenFeatu
           </div>
 
           <h1 className="hero-title">
-            Timeless Indian <em>Jewellery</em> in <span className="hero-title-accent">18k Gold &amp; Pearl.</span>
+            Nirai Boutique — Indian <em>Jewellery</em> in <span className="hero-title-accent">18k Gold &amp; Pearl.</span>
           </h1>
 
           <p className="hero-description">
-            Discover handcrafted Indian bangles, festive medallion necklaces, sculpted signet
-            rings, and freshwater pearl earrings—crafted by master artisans across India with
-            easy WhatsApp ordering and parcel dispatch.
+            Welcome to Nirai Boutique — discover handcrafted Indian bangles, festive medallion
+            necklaces, sculpted signet rings, and freshwater pearl earrings crafted by master
+            artisans across India with easy WhatsApp ordering and parcel dispatch.
           </p>
 
           <div className="hero-actions">
