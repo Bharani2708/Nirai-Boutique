@@ -9,6 +9,7 @@ export function AtelierStory({ atelierImage, onExploreRings }) {
             <img
               src={atelierImage}
               alt="Nirai Boutique Indian goldsmith workbench with 18k gold bangles, tools, and freshwater pearls"
+              loading="lazy"
               decoding="async"
             />
           ) : (

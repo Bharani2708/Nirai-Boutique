@@ -16,7 +16,8 @@ export function ProductCard({
       <div className="product-media">
         <img
           src={product.image}
-          alt={product.name}
+          alt={`${product.name} — ${product.category} by Nirai Boutique`}
+          loading="lazy"
           decoding="async"
           onClick={() => onOpenDetail(product, activeColor)}
         />

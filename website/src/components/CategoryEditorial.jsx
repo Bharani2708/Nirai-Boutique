@@ -1,4 +1,4 @@
-import { useNavigate } from 'react-router-dom'
+import { Link } from 'react-router-dom'
 import {
   ArrowRightIcon,
   AwardIcon,
@@ -41,12 +41,6 @@ const CATEGORY_META = [
 ]
 
 export function CategoryEditorial({ media = {}, products = [] }) {
-  const navigate = useNavigate()
-
-  const handlePick = (categoryName) => {
-    navigate(`/shop?category=${encodeURIComponent(categoryName)}`)
-  }
-
   return (
     <>
       <div className="atelier-ribbon">
@@ -95,15 +89,19 @@ export function CategoryEditorial({ media = {}, products = [] }) {
                   : cat.count
 
               return (
-                <button
+                <Link
                   key={cat.name}
-                  type="button"
+                  to={`/shop?category=${encodeURIComponent(cat.name)}`}
                   className={`category-card tone-${cat.tone}`}
-                  onClick={() => handlePick(cat.name)}
                 >
                   <div className="category-card-img-wrap">
                     {imgSrc ? (
-                      <img src={imgSrc} alt={cat.name} decoding="async" />
+                      <img
+                        src={imgSrc}
+                        alt={`${cat.name} — Nirai Boutique handcrafted Indian jewellery`}
+                        loading="lazy"
+                        decoding="async"
+                      />
                     ) : (
                       <div className="media-placeholder">Loading…</div>
                     )}
@@ -118,7 +116,7 @@ export function CategoryEditorial({ media = {}, products = [] }) {
                     </span>
                   </div>
                   <span className="category-card-caption">{cat.caption}</span>
-                </button>
+                </Link>
               )
             })}
           </div>

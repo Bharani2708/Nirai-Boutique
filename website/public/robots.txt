@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /login
+Disallow: /profile
+Disallow: /addresses
+Disallow: /orders
+
+Sitemap: https://niraiboutique.in/sitemap.xml

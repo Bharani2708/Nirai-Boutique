@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { CloseIcon, DiamondIcon, SearchIcon, SparklesIcon } from '../components/Icons'
 import { ProductCard } from '../components/ProductCard'
@@ -24,6 +24,17 @@ export function ShopPage({
 }) {
   const [searchParams, setSearchParams] = useSearchParams()
   const activeCategory = searchParams.get('category') || 'All'
+  const urlSearchQuery = searchParams.get('q') || ''
+  const lastUrlQueryRef = useRef('')
+
+  useEffect(() => {
+    if (urlSearchQuery !== lastUrlQueryRef.current) {
+      lastUrlQueryRef.current = urlSearchQuery
+      if (urlSearchQuery) {
+        onSearchChange(urlSearchQuery)
+      }
+    }
+  }, [urlSearchQuery, onSearchChange])
 
   const [priceBucket, setPriceBucket] = useState('all')
   const [minPrice, setMinPrice] = useState('')
@@ -69,8 +80,20 @@ export function ShopPage({
     )
   }
 
+  const clearSearch = () => {
+    onSearchChange('')
+    if (searchParams.has('q')) {
+      const next = new URLSearchParams(searchParams)
+      next.delete('q')
+      setSearchParams(next)
+    }
+  }
+
   const clearAllFilters = () => {
-    setCategory('All')
+    const next = new URLSearchParams(searchParams)
+    next.delete('category')
+    next.delete('q')
+    setSearchParams(next)
     onSearchChange('')
     setPriceBucket('all')
     setMinPrice('')
@@ -158,6 +181,11 @@ export function ShopPage({
       <div className="container">
         {/* Top Flipkart-style Search & Sort Bar */}
         <div className="shop-topbar-card">
+          <h1 className="shop-page-heading">
+            {activeCategory === 'All'
+              ? 'All Handcrafted Indian Fine Jewellery'
+              : `${activeCategory} — Nirai Boutique`}
+          </h1>
           <div className="shop-search-row">
             <div className="shop-search-input-wrap">
               <SearchIcon size={18} />
@@ -172,7 +200,7 @@ export function ShopPage({
                 <button
                   type="button"
                   className="text-link-muted"
-                  onClick={() => onSearchChange('')}
+                  onClick={clearSearch}
                 >
                   Clear
                 </button>
@@ -390,7 +418,7 @@ export function ShopPage({
             {loading ? (
               <div className="shop-empty-card">Loading Nirai Boutique jewellery catalog…</div>
             ) : filteredProducts.length === 0 ? (
-              <div className="shop-empty-card">
+              <div className="shop-empty-card"> 
                 <p style={{ fontFamily: 'var(--font-serif)', fontSize: '1.65rem', margin: '0 0 0.5rem' }}>
                   No matching jewellery found.
                 </p>

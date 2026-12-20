@@ -81,6 +81,8 @@ export function HeroSection({ heroImage, featuredProduct, onExplore, onOpenFeatu
               <img
                 src={heroImage}
                 alt="Nirai Boutique handcrafted Indian fine jewellery featuring gold bangles, necklaces, and rings"
+                fetchPriority="high"
+                decoding="async"
               />
             ) : (
               <div className="media-placeholder">Loading featured jewellery…</div>

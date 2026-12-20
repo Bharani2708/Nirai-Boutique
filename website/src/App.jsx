@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
-import { Route, Routes, useNavigate } from 'react-router-dom'
+import { Route, Routes, Navigate, useNavigate } from 'react-router-dom'
 import { AtelierStory } from './components/AtelierStory'
 import { CartDrawer } from './components/CartDrawer'
 import { CatalogSection } from './components/CatalogSection'
@@ -11,6 +11,7 @@ import { CheckIcon } from './components/Icons'
 import { Navbar } from './components/Navbar'
 import { ProductModal } from './components/ProductModal'
 import { ProtectedRoute } from './components/ProtectedRoute'
+import { SeoManager } from './components/SeoManager'
 import { WishlistDrawer } from './components/WishlistDrawer'
 import { useAuth } from './context/useAuth'
 import { AddressesPage } from './pages/AddressesPage'
@@ -243,6 +244,7 @@ export default function App() {
 
   return (
     <div>
+      <SeoManager products={products} />
       <Navbar
         cartCount={cartCount}
         wishlistCount={wishlistProducts.length}
@@ -357,6 +359,8 @@ export default function App() {
               </ProtectedRoute>
             }
           />
+
+          <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </main>
 
