@@ -1,9 +1,15 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { useSearchParams } from 'react-router-dom'
+import { useNavigate, useSearchParams } from 'react-router-dom'
 import { CloseIcon, DiamondIcon, SearchIcon, SparklesIcon } from '../components/Icons'
 import { ProductCard } from '../components/ProductCard'
 
-const CATEGORIES = ['All', 'Bangles & Bracelets', 'Necklaces', 'Rings', 'Earrings']
+const CATEGORY_PATHS = {
+  All: '/shop',
+  'Bangles & Bracelets': '/bangles',
+  Necklaces: '/necklaces',
+  Rings: '/rings',
+  Earrings: '/earrings',
+}
 
 const PRICE_BUCKETS = [
   { id: 'all', label: 'All Prices', min: 0, max: Infinity },
@@ -12,7 +18,10 @@ const PRICE_BUCKETS = [
   { id: 'above-1000', label: 'Above ₹1,000', min: 1001, max: Infinity },
 ]
 
+const CATEGORIES = ['All', 'Bangles & Bracelets', 'Necklaces', 'Rings', 'Earrings']
+
 export function ShopPage({
+  presetCategory = '',
   products,
   loading,
   searchQuery,
@@ -22,8 +31,9 @@ export function ShopPage({
   onQuickAdd,
   onOpenDetail,
 }) {
+  const navigate = useNavigate()
   const [searchParams, setSearchParams] = useSearchParams()
-  const activeCategory = searchParams.get('category') || 'All'
+  const activeCategory = presetCategory || searchParams.get('category') || 'All'
   const urlSearchQuery = searchParams.get('q') || ''
   const lastUrlQueryRef = useRef('')
 
@@ -45,13 +55,11 @@ export function ShopPage({
   const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false)
 
   const setCategory = (cat) => {
+    const targetPath = CATEGORY_PATHS[cat] || '/shop'
     const next = new URLSearchParams(searchParams)
-    if (!cat || cat === 'All') {
-      next.delete('category')
-    } else {
-      next.set('category', cat)
-    }
-    setSearchParams(next)
+    next.delete('category')
+    const qs = next.toString()
+    navigate(qs ? `${targetPath}?${qs}` : targetPath)
   }
 
   const allColors = useMemo(() => {
@@ -90,10 +98,7 @@ export function ShopPage({
   }
 
   const clearAllFilters = () => {
-    const next = new URLSearchParams(searchParams)
-    next.delete('category')
-    next.delete('q')
-    setSearchParams(next)
+    navigate('/shop')
     onSearchChange('')
     setPriceBucket('all')
     setMinPrice('')

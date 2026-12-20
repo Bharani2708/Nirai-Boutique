@@ -12,6 +12,7 @@ import {
 const CATEGORY_META = [
   {
     name: 'Bangles & Bracelets',
+    path: '/bangles',
     count: 'Editions',
     mediaKey: 'cat-bangles',
     caption: 'Hammered gold cuffs & festive stacking trios',
@@ -19,6 +20,7 @@ const CATEGORY_META = [
   },
   {
     name: 'Necklaces',
+    path: '/necklaces',
     count: 'Editions',
     mediaKey: 'cat-necklaces',
     caption: 'Medallion chains & freshwater pearl collars',
@@ -26,6 +28,7 @@ const CATEGORY_META = [
   },
   {
     name: 'Rings',
+    path: '/rings',
     count: 'Editions',
     mediaKey: 'cat-rings',
     caption: 'Statement signets & gemstone solitaires',
@@ -33,6 +36,7 @@ const CATEGORY_META = [
   },
   {
     name: 'Earrings',
+    path: '/earrings',
     count: 'Editions',
     mediaKey: 'cat-earrings',
     caption: 'Brushed gold drops & pearl arches',
@@ -91,7 +95,7 @@ export function CategoryEditorial({ media = {}, products = [] }) {
               return (
                 <Link
                   key={cat.name}
-                  to={`/shop?category=${encodeURIComponent(cat.name)}`}
+                  to={cat.path}
                   className={`category-card tone-${cat.tone}`}
                 >
                   <div className="category-card-img-wrap">

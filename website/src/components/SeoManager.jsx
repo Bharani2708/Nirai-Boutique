@@ -7,6 +7,20 @@ const INDEX_ROBOTS =
   'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'
 const NOINDEX_ROBOTS = 'noindex, nofollow'
 
+const PATH_TO_CATEGORY = {
+  '/bangles': 'Bangles & Bracelets',
+  '/necklaces': 'Necklaces',
+  '/rings': 'Rings',
+  '/earrings': 'Earrings',
+}
+
+const CATEGORY_TO_PATH = {
+  'Bangles & Bracelets': '/bangles',
+  Necklaces: '/necklaces',
+  Rings: '/rings',
+  Earrings: '/earrings',
+}
+
 const CATEGORY_SEO = {
   'Bangles & Bracelets': {
     title: 'Handcrafted Gold Bangles & Bracelets Online India | Nirai Boutique',
@@ -86,7 +100,7 @@ export function SeoManager({ products = [] }) {
   useEffect(() => {
     const pathname = location.pathname
     const params = new URLSearchParams(location.search)
-    const category = params.get('category') || ''
+    const category = PATH_TO_CATEGORY[pathname] || params.get('category') || ''
 
     let title = 'Nirai Boutique — Handcrafted Indian Fine Jewellery | Bangles, Necklaces & Rings'
     let description =
@@ -103,13 +117,14 @@ export function SeoManager({ products = [] }) {
       robots = NOINDEX_ROBOTS
       canonical = `${SITE_URL}${pathname}`
       isPublicIndexable = false
-    } else if (pathname === '/shop') {
+    } else if (pathname === '/shop' || PATH_TO_CATEGORY[pathname]) {
       if (category && CATEGORY_SEO[category]) {
         const catSeo = CATEGORY_SEO[category]
+        const catPath = CATEGORY_TO_PATH[category] || `/shop?category=${encodeURIComponent(category)}`
         title = catSeo.title
         description = catSeo.description
         image = catSeo.image
-        canonical = `${SITE_URL}/shop?category=${encodeURIComponent(category)}`
+        canonical = `${SITE_URL}${catPath}`
       } else {
         title = 'Shop All Indian Fine Jewellery | Nirai Boutique'
         description =
@@ -137,14 +152,14 @@ export function SeoManager({ products = [] }) {
     }
 
     const scopedProducts =
-      pathname === '/shop' && category && category !== 'All'
+      category && category !== 'All'
         ? products.filter((p) => p.category === category)
         : products
 
     const breadcrumbs = [
       { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/` },
     ]
-    if (pathname === '/shop') {
+    if (pathname === '/shop' || PATH_TO_CATEGORY[pathname]) {
       breadcrumbs.push({
         '@type': 'ListItem',
         position: 2,
@@ -195,7 +210,7 @@ export function SeoManager({ products = [] }) {
                 Number(product.stock) > 0
                   ? 'https://schema.org/InStock'
                   : 'https://schema.org/OutOfStock',
-              url: `${SITE_URL}/shop?category=${encodeURIComponent(product.category)}`,
+              url: `${SITE_URL}${CATEGORY_TO_PATH[product.category] || '/shop'}`,
             },
           },
         })),

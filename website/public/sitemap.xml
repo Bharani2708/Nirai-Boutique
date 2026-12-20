@@ -10,30 +10,30 @@
     <loc>https://niraiboutique.in/shop</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>daily</changefreq>
+    <priority>0.95</priority>
+  </url>
+  <url>
+    <loc>https://niraiboutique.in/bangles</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://niraiboutique.in/shop?category=Bangles%20%26%20Bracelets</loc>
+    <loc>https://niraiboutique.in/necklaces</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
+    <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://niraiboutique.in/shop?category=Necklaces</loc>
+    <loc>https://niraiboutique.in/rings</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
+    <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://niraiboutique.in/shop?category=Rings</loc>
+    <loc>https://niraiboutique.in/earrings</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://niraiboutique.in/shop?category=Earrings</loc>
-    <lastmod>2026-12-20</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
+    <priority>0.9</priority>
   </url>
 </urlset>

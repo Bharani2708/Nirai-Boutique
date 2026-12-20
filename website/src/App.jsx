@@ -12,8 +12,10 @@ import { Navbar } from './components/Navbar'
 import { ProductModal } from './components/ProductModal'
 import { ProtectedRoute } from './components/ProtectedRoute'
 import { SeoManager } from './components/SeoManager'
+import { StoreFaqSection } from './components/StoreFaqSection'
 import { WishlistDrawer } from './components/WishlistDrawer'
 import { useAuth } from './context/useAuth'
+import { INITIAL_PRODUCTS, INITIAL_SITE_MEDIA } from './data/initialStoreData'
 import { AddressesPage } from './pages/AddressesPage'
 import { LoginPage } from './pages/LoginPage'
 import { OrdersPage } from './pages/OrdersPage'
@@ -34,14 +36,14 @@ export default function App() {
   const { isAuthenticated } = useAuth()
   const navigate = useNavigate()
 
-  const [products, setProducts] = useState([])
-  const [siteMedia, setSiteMedia] = useState({})
+  const [products, setProducts] = useState(INITIAL_PRODUCTS)
+  const [siteMedia, setSiteMedia] = useState(INITIAL_SITE_MEDIA)
   const [storeConfig, setStoreConfig] = useState({
     whatsappNumber: import.meta.env.VITE_WHATSAPP_NUMBER || '919876543210',
     complimentaryShippingThreshold: 450,
     standardShippingFee: 25,
   })
-  const [loading, setLoading] = useState(true)
+  const [loading, setLoading] = useState(false)
   const [catalogError, setCatalogError] = useState('')
 
   const [searchQuery, setSearchQuery] = useState('')
@@ -65,7 +67,6 @@ export default function App() {
   useEffect(() => {
     let active = true
     async function loadStoreData() {
-      setLoading(true)
       setCatalogError('')
       try {
         const [productsRes, mediaRes, configRes] = await Promise.all([
@@ -75,18 +76,18 @@ export default function App() {
         ])
 
         if (!active) return
-        if (Array.isArray(productsRes.products)) {
+        if (Array.isArray(productsRes.products) && productsRes.products.length > 0) {
           setProducts(productsRes.products)
         }
-        if (mediaRes?.media) {
-          setSiteMedia(mediaRes.media)
+        if (mediaRes?.media && Object.keys(mediaRes.media).length > 0) {
+          setSiteMedia((prev) => ({ ...prev, ...mediaRes.media }))
         }
         if (configRes) {
           setStoreConfig((prev) => ({ ...prev, ...configRes }))
         }
       } catch (err) {
         if (active) {
-          setCatalogError(err.message || 'Unable to connect to the boutique server.')
+          console.warn('Live boutique API unavailable, serving bundled catalog:', err.message)
         }
       } finally {
         if (active) setLoading(false)
@@ -296,8 +297,10 @@ export default function App() {
 
                 <AtelierStory
                   atelierImage={siteMedia['atelier-jewelry']}
-                  onExploreRings={() => navigate('/shop?category=Rings')}
+                  onExploreRings={() => navigate('/rings')}
                 />
+
+                <StoreFaqSection />
               </>
             }
           />
@@ -306,6 +309,86 @@ export default function App() {
             path="/shop"
             element={
               <ShopPage
+                products={products}
+                loading={loading}
+                searchQuery={searchQuery}
+                onSearchChange={setSearchQuery}
+                wishlistIds={wishlistIds}
+                onToggleSave={handleToggleSave}
+                onQuickAdd={handleAddToCart}
+                onOpenDetail={(product, color) => {
+                  setInspectedProduct(product)
+                  setInspectedColor(color)
+                }}
+              />
+            }
+          />
+
+          <Route
+            path="/bangles"
+            element={
+              <ShopPage
+                presetCategory="Bangles & Bracelets"
+                products={products}
+                loading={loading}
+                searchQuery={searchQuery}
+                onSearchChange={setSearchQuery}
+                wishlistIds={wishlistIds}
+                onToggleSave={handleToggleSave}
+                onQuickAdd={handleAddToCart}
+                onOpenDetail={(product, color) => {
+                  setInspectedProduct(product)
+                  setInspectedColor(color)
+                }}
+              />
+            }
+          />
+
+          <Route
+            path="/necklaces"
+            element={
+              <ShopPage
+                presetCategory="Necklaces"
+                products={products}
+                loading={loading}
+                searchQuery={searchQuery}
+                onSearchChange={setSearchQuery}
+                wishlistIds={wishlistIds}
+                onToggleSave={handleToggleSave}
+                onQuickAdd={handleAddToCart}
+                onOpenDetail={(product, color) => {
+                  setInspectedProduct(product)
+                  setInspectedColor(color)
+                }}
+              />
+            }
+          />
+
+          <Route
+            path="/rings"
+            element={
+              <ShopPage
+                presetCategory="Rings"
+                products={products}
+                loading={loading}
+                searchQuery={searchQuery}
+                onSearchChange={setSearchQuery}
+                wishlistIds={wishlistIds}
+                onToggleSave={handleToggleSave}
+                onQuickAdd={handleAddToCart}
+                onOpenDetail={(product, color) => {
+                  setInspectedProduct(product)
+                  setInspectedColor(color)
+                }}
+              />
+            }
+          />
+
+          <Route
+            path="/earrings"
+            element={
+              <ShopPage
+                presetCategory="Earrings"
                 products={products}
                 loading={loading}
                 searchQuery={searchQuery}

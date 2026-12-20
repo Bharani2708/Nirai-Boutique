@@ -14,8 +14,10 @@ export function Footer() {
 
           <nav className="footer-inline-links" aria-label="Footer Navigation">
             <Link to="/shop">Shop All</Link>
-            <Link to="/profile">Profile</Link>
-            <Link to="/addresses">Addresses</Link>
+            <Link to="/bangles">Bangles</Link>
+            <Link to="/necklaces">Necklaces</Link>
+            <Link to="/rings">Rings</Link>
+            <Link to="/earrings">Earrings</Link>
             <Link to="/orders">Orders</Link>
           </nav>
         </div>

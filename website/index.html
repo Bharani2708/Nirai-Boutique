@@ -10,7 +10,7 @@
     />
     <meta
       name="keywords"
-      content="Nirai Boutique, Nirai Boutique India, Indian fine jewellery, handcrafted gold bangles, pearl necklaces India, 18k gold plated rings, Indian pearl earrings, boutique jewellery online India"
+      content="Nirai Boutique, niraiboutique.in, Nirai Boutique India, Indian fine jewellery, handcrafted gold bangles, pearl necklaces India, 18k gold plated rings, Indian pearl earrings"
     />
     <meta name="author" content="Nirai Boutique" />
     <meta
@@ -45,17 +45,14 @@
 
     <!-- Twitter / X -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta
-      name="twitter:title"
-      content="Nirai Boutique — Handcrafted Indian Fine Jewellery"
-    />
+    <meta name="twitter:title" content="Nirai Boutique — Handcrafted Indian Fine Jewellery" />
     <meta
       name="twitter:description"
       content="Handcrafted 18k gold-plated bangles, necklaces, rings, and freshwater pearl earrings. Pan-India parcel delivery &amp; WhatsApp ordering."
     />
     <meta name="twitter:image" content="https://niraiboutique.in/images/hero-jewelry.jpg" />
 
-    <!-- Pre-rendered Organization, Store & Search Schema for Search Engines -->
+    <!-- Pre-rendered Organization, Store, SearchAction, FAQ & Product Schema -->
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -67,7 +64,7 @@
             "url": "https://niraiboutique.in/",
             "logo": "https://niraiboutique.in/favicon.svg",
             "image": "https://niraiboutique.in/images/hero-jewelry.jpg",
-            "description": "Handcrafted Indian fine jewellery featuring 18k gold-plated bangles, medallion necklaces, sculpted signet rings, and freshwater pearl earrings with Pan-India parcel dispatch.",
+            "description": "Handcrafted Indian fine jewellery featuring 18k gold bangles, medallion necklaces, sculpted signet rings, and freshwater pearl earrings with Pan-India parcel dispatch.",
             "priceRange": "₹₹",
             "currenciesAccepted": "INR",
             "areaServed": {
@@ -89,6 +86,27 @@
               "target": "https://niraiboutique.in/shop?q={search_term_string}",
               "query-input": "required name=search_term_string"
             }
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "What jewellery does Nirai Boutique craft?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Nirai Boutique crafts 18k gold bangles and bracelets, medallion necklaces, freshwater pearl collars, sculpted signet and solitaire rings, and gold drop earrings across workshops in Coimbatore, Jaipur, Thrissur, Hyderabad, and Chennai."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How does Pan-India WhatsApp ordering and parcel delivery work?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Add your chosen pieces to your bag, complete checkout, and share your order summary directly with Nirai Boutique on WhatsApp. After verification, parcels ship across India with a downloadable transport bill in your Orders page."
+                }
+              }
+            ]
           }
         ]
       }
@@ -102,7 +120,39 @@
     />
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <!-- Pre-rendered semantic shell for instant search crawler indexing before JS hydration -->
+      <header style="padding:1.25rem 1.5rem;border-bottom:1px solid #e7e1d8;background:#f9f6f1">
+        <a href="/" style="font-size:1.35rem;font-weight:600;color:#1f122b;text-decoration:none">
+          Nirai Boutique — Indian Fine Jewellery
+        </a>
+        <nav aria-label="Primary Categories" style="margin-top:0.5rem;display:flex;gap:1rem;flex-wrap:wrap">
+          <a href="/shop">Shop All Jewellery</a>
+          <a href="/bangles">Bangles &amp; Bracelets</a>
+          <a href="/necklaces">Necklaces</a>
+          <a href="/rings">Rings</a>
+          <a href="/earrings">Earrings</a>
+        </nav>
+      </header>
+      <main style="max-width:1100px;margin:0 auto;padding:2rem 1.5rem;color:#1f122b">
+        <h1>Nirai Boutique — Handcrafted Indian Jewellery in 18k Gold &amp; Freshwater Pearl</h1>
+        <p>
+          Discover handcrafted Indian bangles, festive medallion necklaces, sculpted signet rings,
+          and natural freshwater pearl earrings at Nirai Boutique. Every piece is crafted by
+          master karigars in Coimbatore, Jaipur, Thrissur, Hyderabad, and Chennai with direct
+          WhatsApp concierge ordering and Pan-India parcel delivery.
+        </p>
+        <section>
+          <h2>Curated Jewellery Collections</h2>
+          <ul>
+            <li><a href="/bangles">Aurore Hammered Bangle Cuff &amp; Solaire Trio Stacking Bangles</a></li>
+            <li><a href="/necklaces">Lumière Medallion Necklace &amp; Odette Baroque Pearl Necklace</a></li>
+            <li><a href="/rings">Céleste Champagne Signet Ring &amp; Vespera Emerald-Cut Ring</a></li>
+            <li><a href="/earrings">Lune 18k Brushed Drop Hoops &amp; Nacre Sculpted Pearl Drops</a></li>
+          </ul>
+        </section>
+      </main>
+    </div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>
