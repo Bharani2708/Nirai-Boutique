@@ -81,6 +81,11 @@ export function LoginPage({ onShowToast, onTriggerCheckout }) {
       <div className="container auth-container">
         <div className="auth-card">
           <div style={{ textAlign: 'center', marginBottom: '2rem' }}>
+            <img
+              src="/images/nirai-logo.jpg"
+              alt="Nirai Boutique Fashion and Accessories logo"
+              className="auth-brand-logo"
+            />
             <span className="eyebrow">Nirai Boutique · Client Account</span>
             <h1 className="page-title" style={{ marginTop: '0.45rem' }}>
               {mode === 'login' ? 'Sign In to Nirai Boutique' : 'Create Client Account'}

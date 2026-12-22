@@ -11,35 +11,39 @@ import {
 
 const CATEGORY_META = [
   {
-    name: 'Bangles & Bracelets',
-    path: '/bangles',
-    count: 'Editions',
+    name: 'Bracelets & Cuffs',
+    matchCategories: ['Bracelets & Cuffs', 'Bangles & Bracelets'],
+    path: '/bracelets',
+    count: 'Trending',
     mediaKey: 'cat-bangles',
-    caption: 'Hammered gold cuffs & festive stacking trios',
+    caption: 'Anti-tarnish clover cuffs, nail kadas & beaded bracelets',
     tone: 'amber',
   },
   {
-    name: 'Necklaces',
-    path: '/necklaces',
-    count: 'Editions',
+    name: 'Chains & Pendants',
+    matchCategories: ['Chains & Pendants', 'Necklaces'],
+    path: '/chains',
+    count: 'Trending',
     mediaKey: 'cat-necklaces',
-    caption: 'Medallion chains & freshwater pearl collars',
+    caption: '316L stainless steel butterfly, evil-eye & layered chains',
     tone: 'rose',
   },
   {
-    name: 'Rings',
+    name: 'Rings & Anklets',
+    matchCategories: ['Rings & Anklets', 'Rings', 'Anklets'],
     path: '/rings',
-    count: 'Editions',
+    count: 'Trending',
     mediaKey: 'cat-rings',
-    caption: 'Statement signets & gemstone solitaires',
+    caption: 'Minimalist daily rings, crystal studs & stylish anklets',
     tone: 'violet',
   },
   {
-    name: 'Earrings',
+    name: 'Earrings & Hair Clips',
+    matchCategories: ['Earrings & Hair Clips', 'Earrings', 'Hair Accessories'],
     path: '/earrings',
-    count: 'Editions',
+    count: 'Trending',
     mediaKey: 'cat-earrings',
-    caption: 'Brushed gold drops & pearl arches',
+    caption: 'Korean hoops, stud cards, floral claw clips & scrunchies',
     tone: 'emerald',
   },
 ]
@@ -51,7 +55,7 @@ export function CategoryEditorial({ media = {}, products = [] }) {
         <div className="container atelier-ribbon-grid">
           <div className="atelier-ribbon-item amber">
             <span className="ribbon-icon"><AwardIcon size={16} /></span>
-            <span>Handcrafted in India</span>
+            <span>316L Anti-Tarnish Steel</span>
           </div>
           <div className="atelier-ribbon-item emerald">
             <span className="ribbon-icon"><WhatsAppIcon size={16} /></span>
@@ -59,11 +63,11 @@ export function CategoryEditorial({ media = {}, products = [] }) {
           </div>
           <div className="atelier-ribbon-item sky">
             <span className="ribbon-icon"><TruckIcon size={16} /></span>
-            <span>Pan-India Parcel &amp; Bill</span>
+            <span>Korean Claws, Anklets &amp; Clips</span>
           </div>
           <div className="atelier-ribbon-item rose">
             <span className="ribbon-icon"><ShieldCheckIcon size={16} /></span>
-            <span>Trusted Quality &amp; Care</span>
+            <span>Waterproof &amp; Daily Wear</span>
           </div>
         </div>
       </div>
@@ -73,23 +77,23 @@ export function CategoryEditorial({ media = {}, products = [] }) {
           <div className="section-header">
             <div>
               <span className="eyebrow" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem' }}>
-                <DiamondIcon size={13} /> Jewellery Collections
+                <DiamondIcon size={13} /> Fashion &amp; Accessories
               </span>
-              <h2 className="section-title">Bangles, Necklaces, Rings &amp; Drops</h2>
+              <h2 className="section-title">Chains, Bracelets, Rings, Anklets &amp; Hair Clips</h2>
             </div>
             <p className="section-subtitle">
-              Every piece at Nirai Boutique is crafted for daily grace, festive celebrations, and
-              effortless Indian styling.
+              Every accessory at Nirai Boutique is curated for everyday college, work, festive
+              outfits, and pocket-friendly gifting.
             </p>
           </div>
 
           <div className="categories-grid">
             {CATEGORY_META.map((cat) => {
-              const catProducts = products.filter((p) => p.category === cat.name)
+              const catProducts = products.filter((p) => cat.matchCategories.includes(p.category))
               const imgSrc = media[cat.mediaKey] || catProducts[0]?.image || ''
               const countLabel =
                 catProducts.length > 0
-                  ? `${catProducts.length} ${catProducts.length === 1 ? 'Design' : 'Designs'}`
+                  ? `${catProducts.length} ${catProducts.length === 1 ? 'Style' : 'Styles'}`
                   : cat.count
 
               return (
@@ -102,7 +106,7 @@ export function CategoryEditorial({ media = {}, products = [] }) {
                     {imgSrc ? (
                       <img
                         src={imgSrc}
-                        alt={`${cat.name} — Nirai Boutique handcrafted Indian jewellery`}
+                        alt={`${cat.name} — Nirai Boutique fashion accessories`}
                         loading="lazy"
                         decoding="async"
                       />

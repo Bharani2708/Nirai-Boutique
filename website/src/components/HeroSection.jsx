@@ -17,28 +17,28 @@ export function HeroSection({ heroImage, featuredProduct, onExplore, onOpenFeatu
         <div className="hero-copy">
           <div className="hero-edition-pill">
             <SparklesIcon size={14} />
-            <span>Nirai Boutique · Handcrafted Indian Jewellery</span>
+            <span>Nirai Boutique · Fashion &amp; Accessories</span>
           </div>
 
           <h1 className="hero-title">
-            Nirai Boutique — Indian <em>Jewellery</em> in <span className="hero-title-accent">18k Gold &amp; Pearl.</span>
+            Nirai Boutique — <em>Anti-Tarnish</em> Accessories &amp; <span className="hero-title-accent">Everyday Style.</span>
           </h1>
 
           <p className="hero-description">
-            Welcome to Nirai Boutique — discover handcrafted Indian bangles, festive medallion
-            necklaces, sculpted signet rings, and freshwater pearl earrings crafted by master
-            artisans across India with easy WhatsApp ordering and parcel dispatch.
+            Welcome to Nirai Boutique — shop waterproof 316L stainless steel chains, trendy
+            bracelets &amp; cuffs, minimalist rings, Korean studs, anklets, and pastel hair claw
+            clips with direct WhatsApp ordering &amp; Pan-India parcel dispatch.
           </p>
 
           <div className="hero-actions">
             <button type="button" className="btn-primary" onClick={onExplore}>
               <DiamondIcon size={16} />
-              Shop All Jewellery
+              Shop All Accessories
               <ArrowRightIcon size={15} />
             </button>
             <a href="#atelier-story" className="btn-secondary">
               <AwardIcon size={16} />
-              Our Indian Craft
+              Inside Our Boutique
             </a>
           </div>
 
@@ -48,8 +48,8 @@ export function HeroSection({ heroImage, featuredProduct, onExplore, onOpenFeatu
                 <AwardIcon size={18} />
               </div>
               <div>
-                <div className="hero-meta-val">Indian Artisans</div>
-                <div className="hero-meta-label">18k gold &amp; fine pearls</div>
+                <div className="hero-meta-val">Anti-Tarnish Steel</div>
+                <div className="hero-meta-label">Waterproof everyday wear</div>
               </div>
             </div>
 
@@ -59,7 +59,7 @@ export function HeroSection({ heroImage, featuredProduct, onExplore, onOpenFeatu
               </div>
               <div>
                 <div className="hero-meta-val">WhatsApp Order</div>
-                <div className="hero-meta-label">Instant personal confirmation</div>
+                <div className="hero-meta-label">Fast personal confirmation</div>
               </div>
             </div>
 
@@ -68,8 +68,8 @@ export function HeroSection({ heroImage, featuredProduct, onExplore, onOpenFeatu
                 <TruckIcon size={18} />
               </div>
               <div>
-                <div className="hero-meta-val">Pan-India Parcel</div>
-                <div className="hero-meta-label">Track &amp; download transport bill</div>
+                <div className="hero-meta-val">Hair &amp; Fashion</div>
+                <div className="hero-meta-label">Claws, anklets, cuffs &amp; sets</div>
               </div>
             </div>
           </div>
@@ -80,26 +80,26 @@ export function HeroSection({ heroImage, featuredProduct, onExplore, onOpenFeatu
             {heroImage ? (
               <img
                 src={heroImage}
-                alt="Nirai Boutique handcrafted Indian fine jewellery featuring gold bangles, necklaces, and rings"
+                alt="Nirai Boutique anti-tarnish stainless steel chains, bracelets, Korean studs, and fashion accessories"
                 fetchPriority="high"
                 decoding="async"
               />
             ) : (
-              <div className="media-placeholder">Loading featured jewellery…</div>
+              <div className="media-placeholder">Loading boutique accessories…</div>
             )}
           </div>
 
           <div className="hero-caption-card">
             <span className="eyebrow" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.35rem' }}>
-              <SparklesIcon size={12} /> Signature Piece
+              <SparklesIcon size={12} /> Trending Pick
             </span>
             <h3 className="hero-caption-card-title">
-              {featuredProduct?.name || 'Aurore Hammered Cuff'}
+              {featuredProduct?.name || 'Clover Anti-Tarnish Cuff'}
             </h3>
-            <div style={{ fontSize: '0.86rem', fontWeight: 600, color: 'var(--jewel-emerald)' }}>
+            <div style={{ fontSize: '0.86rem', fontWeight: 600, color: 'var(--accent-bronze)' }}>
               {featuredProduct
                 ? `₹${featuredProduct.price.toLocaleString('en-IN')} · ${featuredProduct.category}`
-                : '₹1,280 · 18k Solid Gold'}
+                : '₹249 · 316L Stainless Steel'}
             </div>
             <button
               type="button"

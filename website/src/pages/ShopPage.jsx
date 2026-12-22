@@ -5,20 +5,44 @@ import { ProductCard } from '../components/ProductCard'
 
 const CATEGORY_PATHS = {
   All: '/shop',
-  'Bangles & Bracelets': '/bangles',
-  Necklaces: '/necklaces',
-  Rings: '/rings',
-  Earrings: '/earrings',
+  'Bracelets & Cuffs': '/bracelets',
+  'Chains & Pendants': '/chains',
+  'Rings & Anklets': '/rings',
+  'Earrings & Hair Clips': '/earrings',
+  'Hair Accessories': '/hair-accessories',
+}
+
+const CATEGORY_ALIASES = {
+  'Bangles & Bracelets': 'Bracelets & Cuffs',
+  Necklaces: 'Chains & Pendants',
+  Rings: 'Rings & Anklets',
+  Anklets: 'Rings & Anklets',
+  Earrings: 'Earrings & Hair Clips',
+}
+
+const CATEGORY_MATCHERS = {
+  'Bracelets & Cuffs': ['Bracelets & Cuffs', 'Bangles & Bracelets'],
+  'Chains & Pendants': ['Chains & Pendants', 'Necklaces'],
+  'Rings & Anklets': ['Rings & Anklets', 'Rings', 'Anklets'],
+  'Earrings & Hair Clips': ['Earrings & Hair Clips', 'Earrings', 'Hair Accessories'],
+  'Hair Accessories': ['Hair Accessories'],
 }
 
 const PRICE_BUCKETS = [
   { id: 'all', label: 'All Prices', min: 0, max: Infinity },
-  { id: 'under-600', label: 'Under ₹600', min: 0, max: 599 },
-  { id: '600-1000', label: '₹600 – ₹1,000', min: 600, max: 1000 },
-  { id: 'above-1000', label: 'Above ₹1,000', min: 1001, max: Infinity },
+  { id: 'under-250', label: 'Under ₹250', min: 0, max: 249 },
+  { id: '250-500', label: '₹250 – ₹500', min: 250, max: 500 },
+  { id: 'above-500', label: 'Above ₹500', min: 501, max: Infinity },
 ]
 
-const CATEGORIES = ['All', 'Bangles & Bracelets', 'Necklaces', 'Rings', 'Earrings']
+const CATEGORIES = [
+  'All',
+  'Bracelets & Cuffs',
+  'Chains & Pendants',
+  'Rings & Anklets',
+  'Earrings & Hair Clips',
+  'Hair Accessories',
+]
 
 export function ShopPage({
   presetCategory = '',
@@ -33,7 +57,8 @@ export function ShopPage({
 }) {
   const navigate = useNavigate()
   const [searchParams, setSearchParams] = useSearchParams()
-  const activeCategory = presetCategory || searchParams.get('category') || 'All'
+  const rawCategory = presetCategory || searchParams.get('category') || 'All'
+  const activeCategory = CATEGORY_ALIASES[rawCategory] || rawCategory
   const urlSearchQuery = searchParams.get('q') || ''
   const lastUrlQueryRef = useRef('')
 
@@ -77,7 +102,8 @@ export function ShopPage({
   const categoryCounts = useMemo(() => {
     const counts = { All: products.length }
     CATEGORIES.slice(1).forEach((c) => {
-      counts[c] = products.filter((p) => p.category === c).length
+      const allowed = CATEGORY_MATCHERS[c] || [c]
+      counts[c] = products.filter((p) => allowed.includes(p.category)).length
     })
     return counts
   }, [products])
@@ -112,7 +138,8 @@ export function ShopPage({
     let list = [...products]
 
     if (activeCategory !== 'All') {
-      list = list.filter((p) => p.category === activeCategory)
+      const allowed = CATEGORY_MATCHERS[activeCategory] || [activeCategory]
+      list = list.filter((p) => allowed.includes(p.category))
     }
 
     if (searchQuery.trim()) {
@@ -188,7 +215,7 @@ export function ShopPage({
         <div className="shop-topbar-card">
           <h1 className="shop-page-heading">
             {activeCategory === 'All'
-              ? 'All Handcrafted Indian Fine Jewellery'
+              ? 'All Fashion & Accessories'
               : `${activeCategory} — Nirai Boutique`}
           </h1>
           <div className="shop-search-row">
@@ -196,10 +223,10 @@ export function ShopPage({
               <SearchIcon size={18} />
               <input
                 type="search"
-                placeholder="Search for bangles, necklaces, rings, pearls, 18k gold…"
+                placeholder="Search anti-tarnish chains, bracelets, hair claws, anklets, rings, earrings…"
                 value={searchQuery}
                 onChange={(e) => onSearchChange(e.target.value)}
-                aria-label="Search all jewellery products"
+                aria-label="Search all boutique accessories"
               />
               {searchQuery && (
                 <button
@@ -451,11 +478,11 @@ export function ShopPage({
             )}
 
             {loading ? (
-              <div className="shop-empty-card">Loading Nirai Boutique jewellery catalog…</div>
+              <div className="shop-empty-card">Loading Nirai Boutique accessories…</div>
             ) : filteredProducts.length === 0 ? (
               <div className="shop-empty-card"> 
                 <p style={{ fontFamily: 'var(--font-serif)', fontSize: '1.65rem', margin: '0 0 0.5rem' }}>
-                  No matching jewellery found.
+                  No matching accessories found.
                 </p>
                 <p style={{ color: 'var(--ink-secondary)', fontSize: '0.9rem', marginBottom: '1.35rem' }}>
                   Try adjusting your search keywords, price range, or category filters.

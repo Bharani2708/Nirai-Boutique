@@ -1,16 +1,16 @@
 {
-  "name": "Nirai Boutique — Handcrafted Indian Fine Jewellery",
+  "name": "Nirai Boutique — Fashion & Accessories",
   "short_name": "Nirai Boutique",
-  "description": "Shop handcrafted Indian fine jewellery — 18k gold bangles, medallion necklaces, sculpted rings, and freshwater pearl earrings with Pan-India parcel delivery.",
+  "description": "Shop waterproof anti-tarnish stainless steel chains, bracelets, anklets, rings, Korean earrings & floral hair claw clips at Nirai Boutique.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#F9F6F1",
-  "theme_color": "#7C3AED",
+  "background_color": "#FAF7F2",
+  "theme_color": "#7C2D12",
   "icons": [
     {
-      "src": "/favicon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml"
+      "src": "/images/nirai-crest.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg"
     }
   ]
 }

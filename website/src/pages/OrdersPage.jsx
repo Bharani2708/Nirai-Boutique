@@ -177,7 +177,7 @@ export function OrdersPage({ storeConfig }) {
               You haven&apos;t placed an order yet.
             </p>
             <p style={{ color: 'var(--ink-secondary)', fontSize: '0.9rem', marginBottom: '1.5rem' }}>
-              Explore our Indian fine jewellery collection to place your first WhatsApp order.
+              Explore our anti-tarnish accessories &amp; hair styling collection to place your first WhatsApp order.
             </p>
             <Link to="/" className="btn-primary">
               Explore Collection

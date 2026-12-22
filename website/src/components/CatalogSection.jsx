@@ -19,9 +19,9 @@ export function CatalogSection({
         <div className="section-header" style={{ marginBottom: '2.25rem' }}>
           <div>
             <span className="eyebrow" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem' }}>
-              <SparklesIcon size={13} /> Curated Highlights
+              <SparklesIcon size={13} /> Trending Picks
             </span>
-            <h2 className="section-title">Featured Indian Pieces</h2>
+            <h2 className="section-title">Featured Fashion &amp; Accessories</h2>
           </div>
 
           <button
@@ -30,7 +30,7 @@ export function CatalogSection({
             onClick={() => navigate('/shop')}
           >
             <DiamondIcon size={15} />
-            View All Products ({totalCount})
+            View All Accessories ({totalCount})
             <ArrowRightIcon size={15} />
           </button>
         </div>
@@ -45,7 +45,7 @@ export function CatalogSection({
               fontSize: '1.35rem',
             }}
           >
-            Loading featured jewellery…
+            Loading boutique accessories…
           </div>
         ) : (
           <>

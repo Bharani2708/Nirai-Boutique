@@ -43,7 +43,7 @@ export function ProfilePage({ onShowToast }) {
             <span className="eyebrow">Private Client Account</span>
             <h1 className="page-title">Your Profile</h1>
             <p className="page-subtitle">
-              Manage your personal contact details, saved delivery addresses, and atelier orders.
+              Manage your personal contact details, saved delivery addresses, and boutique orders.
             </p>
           </div>
           <button type="button" className="btn-secondary" onClick={handleLogout}>

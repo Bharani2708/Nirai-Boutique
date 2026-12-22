@@ -64,7 +64,7 @@ export function CartDrawer({
                 Your shopping bag is currently empty.
               </p>
               <p style={{ color: 'var(--ink-secondary)', fontSize: '0.88rem', marginBottom: '1.75rem' }}>
-                Explore our handcrafted Indian bangles, necklaces, signet rings, and pearl drops.
+                Explore our anti-tarnish bracelets, pendant chains, rings, anklets, earrings, and hair claw clips.
               </p>
               <button type="button" className="btn-primary" onClick={onClose}>
                 Continue Browsing

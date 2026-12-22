@@ -36,7 +36,7 @@ export function WishlistDrawer({
                 No pieces saved yet.
               </p>
               <p style={{ color: 'var(--ink-secondary)', fontSize: '0.88rem' }}>
-                Tap the heart icon on any bangle, necklace, ring, or earring to curate your personal collection.
+                Tap the heart icon on any bracelet, chain, anklet, earring, or hair clip to curate your personal collection.
               </p>
             </div>
           ) : (

@@ -8,50 +8,74 @@ const INDEX_ROBOTS =
 const NOINDEX_ROBOTS = 'noindex, nofollow'
 
 const PATH_TO_CATEGORY = {
-  '/bangles': 'Bangles & Bracelets',
-  '/necklaces': 'Necklaces',
-  '/rings': 'Rings',
-  '/earrings': 'Earrings',
+  '/bracelets': 'Bracelets & Cuffs',
+  '/bangles': 'Bracelets & Cuffs',
+  '/chains': 'Chains & Pendants',
+  '/necklaces': 'Chains & Pendants',
+  '/rings': 'Rings & Anklets',
+  '/anklets': 'Rings & Anklets',
+  '/earrings': 'Earrings & Hair Clips',
+  '/hair-accessories': 'Hair Accessories',
 }
 
 const CATEGORY_TO_PATH = {
-  'Bangles & Bracelets': '/bangles',
-  Necklaces: '/necklaces',
+  'Bracelets & Cuffs': '/bracelets',
+  'Bangles & Bracelets': '/bracelets',
+  'Chains & Pendants': '/chains',
+  Necklaces: '/chains',
+  'Rings & Anklets': '/rings',
   Rings: '/rings',
+  Anklets: '/anklets',
+  'Earrings & Hair Clips': '/earrings',
   Earrings: '/earrings',
+  'Hair Accessories': '/hair-accessories',
+}
+
+const CATEGORY_MATCHERS = {
+  'Bracelets & Cuffs': ['Bracelets & Cuffs', 'Bangles & Bracelets'],
+  'Chains & Pendants': ['Chains & Pendants', 'Necklaces'],
+  'Rings & Anklets': ['Rings & Anklets', 'Rings', 'Anklets'],
+  'Earrings & Hair Clips': ['Earrings & Hair Clips', 'Earrings', 'Hair Accessories'],
+  'Hair Accessories': ['Hair Accessories'],
 }
 
 const CATEGORY_SEO = {
-  'Bangles & Bracelets': {
-    title: 'Handcrafted Gold Bangles & Bracelets Online India | Nirai Boutique',
+  'Bracelets & Cuffs': {
+    title: 'Anti-Tarnish Bracelets & Clover Cuffs India | Nirai Boutique',
     description:
-      'Explore handcrafted 18k gold-plated cuffs, textured bangles, and festive stacking bracelets at Nirai Boutique with Pan-India parcel shipping.',
+      'Shop waterproof anti-tarnish stainless steel clover cuffs, nail bracelets, kadas, and beaded cuffs at Nirai Boutique with Pan-India parcel delivery.',
     image: `${SITE_URL}/images/prod-bangles-stack.jpg`,
   },
-  Necklaces: {
-    title: 'Indian Necklaces & Freshwater Pearl Chains Online | Nirai Boutique',
+  'Chains & Pendants': {
+    title: 'Anti-Tarnish Stainless Steel Chains & Pendants | Nirai Boutique',
     description:
-      'Shop handcrafted medallion necklaces, 18k gold pendant chains, and freshwater pearl collars from Nirai Boutique. Pan-India delivery.',
+      'Shop waterproof 316L stainless steel butterfly, evil-eye & layered pendant chains at Nirai Boutique. Pan-India parcel dispatch.',
     image: `${SITE_URL}/images/prod-pearl-necklace.jpg`,
   },
-  Rings: {
-    title: 'Sculpted Gold Rings & Gemstone Solitaires India | Nirai Boutique',
+  'Rings & Anklets': {
+    title: 'Minimalist Daily Rings & Fashion Anklets Online | Nirai Boutique',
     description:
-      'Discover handcrafted signet rings and gemstone solitaire rings in 18k gold vermeil at Nirai Boutique with direct WhatsApp ordering.',
+      'Discover adjustable anti-tarnish rings, crystal bands, and trendy charm anklets (payal) at Nirai Boutique with direct WhatsApp ordering.',
     image: `${SITE_URL}/images/prod-solitaire-ring.jpg`,
   },
-  Earrings: {
-    title: '18k Gold Drops & Freshwater Pearl Earrings India | Nirai Boutique',
+  'Earrings & Hair Clips': {
+    title: 'Korean Studs, Pearl Hoops & Hair Claw Clips | Nirai Boutique',
     description:
-      'Browse handcrafted Indian pearl studs and brushed gold drop earrings from Nirai Boutique, crafted by master karigars.',
+      'Browse Korean ear studs, sculpted hoops, pearl drops, floral hair claw clips, and multi-pair earring sets from Nirai Boutique.',
     image: `${SITE_URL}/images/prod-gold-earrings.jpg`,
+  },
+  'Hair Accessories': {
+    title: 'Korean Hair Claw Clips, Scrunchies & Hair Pins | Nirai Boutique',
+    description:
+      'Shop pastel floral hair claw clips, satin scrunchies, pearl hair pins, and bow clips at Nirai Boutique Fashion & Accessories.',
+    image: `${SITE_URL}/images/prod-pearl-studs.jpg`,
   },
 }
 
 const PRIVATE_ROUTES = {
   '/login': {
     title: 'Client Sign In | Nirai Boutique',
-    description: 'Sign in or create your Nirai Boutique client account.',
+    description: 'Sign in or create your Nirai Boutique Fashion & Accessories client account.',
   },
   '/profile': {
     title: 'My Profile | Nirai Boutique',
@@ -63,7 +87,7 @@ const PRIVATE_ROUTES = {
   },
   '/orders': {
     title: 'Order History & Parcel Tracking | Nirai Boutique',
-    description: 'Track your Nirai Boutique jewellery orders and parcel bills.',
+    description: 'Track your Nirai Boutique orders and parcel transport bills.',
   },
 }
 
@@ -102,9 +126,9 @@ export function SeoManager({ products = [] }) {
     const params = new URLSearchParams(location.search)
     const category = PATH_TO_CATEGORY[pathname] || params.get('category') || ''
 
-    let title = 'Nirai Boutique — Official Store | Handcrafted Indian Fine Jewellery'
+    let title = 'Nirai Boutique — Fashion & Accessories | Anti-Tarnish Chains, Bracelets & Hair Clips'
     let description =
-      'Shop Nirai Boutique for handcrafted Indian fine jewellery — 18k gold-plated bangles, medallion necklaces, sculpted rings, and freshwater pearl earrings with Pan-India parcel delivery.'
+      'Shop Nirai Boutique Fashion & Accessories for waterproof anti-tarnish stainless steel chains, clover bracelets, minimalist rings, anklets, Korean earrings & hair claw clips.'
     let robots = INDEX_ROBOTS
     let canonical = `${SITE_URL}/`
     let image = DEFAULT_IMAGE
@@ -126,9 +150,9 @@ export function SeoManager({ products = [] }) {
         image = catSeo.image
         canonical = `${SITE_URL}${catPath}`
       } else {
-        title = 'Shop All Indian Fine Jewellery | Nirai Boutique'
+        title = 'Shop All Fashion & Accessories | Nirai Boutique'
         description =
-          'Browse the complete Nirai Boutique jewellery catalog — handcrafted Indian bangles, necklaces, rings, and pearl earrings with direct WhatsApp order support.'
+          'Browse anti-tarnish stainless steel bracelets, minimalist chains, anklets, rings, Korean ear studs, and floral hair claw clips at Nirai Boutique.'
         canonical = `${SITE_URL}/shop`
       }
     }
@@ -151,10 +175,10 @@ export function SeoManager({ products = [] }) {
       return
     }
 
-    const scopedProducts =
-      category && category !== 'All'
-        ? products.filter((p) => p.category === category)
-        : products
+    const allowedCats = category && category !== 'All' ? CATEGORY_MATCHERS[category] || [category] : null
+    const scopedProducts = allowedCats
+      ? products.filter((p) => allowedCats.includes(p.category))
+      : products
 
     const breadcrumbs = [
       { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/` },
@@ -163,7 +187,7 @@ export function SeoManager({ products = [] }) {
       breadcrumbs.push({
         '@type': 'ListItem',
         position: 2,
-        name: 'Shop All Jewellery',
+        name: 'Shop All Accessories',
         item: `${SITE_URL}/shop`,
       })
       if (category && category !== 'All') {
@@ -186,7 +210,7 @@ export function SeoManager({ products = [] }) {
     if (scopedProducts.length > 0) {
       graph.push({
         '@type': 'ItemList',
-        name: category ? `${category} — Nirai Boutique` : 'Nirai Boutique Fine Jewellery',
+        name: category ? `${category} — Nirai Boutique` : 'Nirai Boutique Fashion & Accessories',
         numberOfItems: scopedProducts.length,
         itemListElement: scopedProducts.slice(0, 24).map((product, index) => ({
           '@type': 'ListItem',

@@ -5,7 +5,6 @@ import {
   ArrowRightIcon,
   BagIcon,
   CloseIcon,
-  DiamondIcon,
   HeartIcon,
   MapPinIcon,
   MenuIcon,
@@ -17,11 +16,12 @@ import {
 
 const COLLECTION_LINKS = [
   { label: 'Home', to: '/' },
-  { label: 'Shop All Jewellery', to: '/shop' },
-  { label: 'Bangles & Bracelets', to: '/bangles' },
-  { label: 'Necklaces', to: '/necklaces' },
-  { label: 'Rings', to: '/rings' },
-  { label: 'Earrings', to: '/earrings' },
+  { label: 'Shop All Accessories', to: '/shop' },
+  { label: 'Bracelets & Cuffs', to: '/bracelets' },
+  { label: 'Chains & Pendants', to: '/chains' },
+  { label: 'Rings & Anklets', to: '/rings' },
+  { label: 'Earrings & Studs', to: '/earrings' },
+  { label: 'Hair Clips & Claws', to: '/hair-accessories' },
 ]
 
 export function Navbar({
@@ -77,11 +77,15 @@ export function Navbar({
               }}
             >
               <span className="brand-emblem">
-                <DiamondIcon size={18} />
+                <img
+                  src="/images/nirai-crest.jpg"
+                  alt="Nirai Boutique logo"
+                  className="brand-logo-img"
+                />
               </span>
               <span className="brand-text">
                 <span className="brand-wordmark-main">Nirai Boutique</span>
-                <span className="brand-wordmark-sub">Indian Fine Jewellery</span>
+                <span className="brand-wordmark-sub">Fashion &amp; Accessories</span>
               </span>
             </Link>
           </div>
@@ -90,7 +94,7 @@ export function Navbar({
             <Link
               to="/shop"
               className={`nav-action-pill ${location.pathname === '/shop' ? 'active' : ''}`}
-              aria-label="Search jewellery"
+              aria-label="Search accessories"
             >
               <SearchIcon size={16} />
               <span className="nav-label-hide">Search</span>
@@ -160,13 +164,17 @@ export function Navbar({
             <div className="mobile-side-header">
               <div className="brand-wordmark">
                 <span className="brand-emblem">
-                  <DiamondIcon size={16} />
+                  <img
+                    src="/images/nirai-crest.jpg"
+                    alt="Nirai Boutique logo"
+                    className="brand-logo-img"
+                  />
                 </span>
                 <span className="brand-text">
                   <span className="brand-wordmark-main" style={{ fontSize: '1.1rem' }}>
                     Nirai Boutique
                   </span>
-                  <span className="brand-wordmark-sub">Indian Fine Jewellery</span>
+                  <span className="brand-wordmark-sub">Fashion &amp; Accessories</span>
                 </span>
               </div>
               <button
@@ -280,7 +288,7 @@ export function Navbar({
 
             <div className="mobile-side-footer">
               <SparklesIcon size={14} />
-              <span>Pan-India Parcel · WhatsApp Concierge</span>
+              <span>Anti-Tarnish Pieces · Pan-India Parcel</span>
             </div>
           </aside>
         </div>

@@ -2,20 +2,20 @@ import { SparklesIcon } from './Icons'
 
 const STORE_FAQS = [
   {
-    q: 'What jewellery does Nirai Boutique craft?',
-    a: 'Nirai Boutique crafts 18k gold bangles & bracelets, medallion necklaces, freshwater pearl collars, sculpted signet & solitaire rings, and gold drop earrings across workshops in Coimbatore, Jaipur, Thrissur, Hyderabad, and Chennai.',
+    q: 'What fashion & accessories does Nirai Boutique carry?',
+    a: 'Nirai Boutique stocks anti-tarnish stainless steel pendant chains, clover & nail bracelets, minimalist rings, ankle chains (anklets), Korean ear studs & hoops, plus pastel floral hair claw clips, scrunchies, and pearl hairpins.',
   },
   {
-    q: 'How does Pan-India WhatsApp ordering & parcel delivery work?',
-    a: 'Add your chosen pieces to your bag, complete checkout, and share your order summary directly with Nirai Boutique on WhatsApp. After verification, we dispatch via insured courier and upload your downloadable parcel transport bill inside your Orders page.',
+    q: 'Are Nirai Boutique chains, bracelets, and rings anti-tarnish & waterproof?',
+    a: 'Yes! Our stainless steel accessory range uses waterproof, sweat-proof 316L anti-tarnish finishes designed for comfortable everyday wear without losing shine.',
   },
   {
-    q: 'Are Nirai Boutique pieces solid gold, 18k gold vermeil, and natural pearls?',
-    a: 'Each product listing specifies exact materials—including 100% recycled 18k solid gold, 18k gold vermeil over sterling silver core, and AA-grade hand-knotted natural freshwater baroque pearls.',
+    q: 'How does WhatsApp ordering & Pan-India parcel delivery work?',
+    a: 'Add your favourite accessories to your bag, submit checkout with your delivery address, and tap Send Order Details on WhatsApp. Once confirmed, we ship your parcel across India and upload your transport bill to your Orders page.',
   },
   {
-    q: 'How should I care for 18k gold and pearl jewellery?',
-    a: 'Wear jewellery after applying perfumes or skincare, wipe gently with a soft chamois or linen cloth after use, and store bangles, rings, necklaces, and earrings separately in a dry lined pouch.',
+    q: 'Do you offer Korean hair claws, clips, and multi-pair earring sets?',
+    a: 'Yes — alongside bracelets, chains, rings, and anklets, we carry pastel butterfly & floral hair claw clips, satin scrunchies, bow clips, and 6-pair everyday crystal stud cards.',
   },
 ]
 
@@ -29,12 +29,12 @@ export function StoreFaqSection() {
               <SparklesIcon size={13} /> Boutique Guide
             </span>
             <h2 id="faq-heading" className="section-title">
-              Jewellery Care, Materials &amp; Delivery
+              Anti-Tarnish Care, Styling &amp; Delivery
             </h2>
           </div>
           <p className="section-subtitle">
-            Everything you need to know about Nirai Boutique craftsmanship, Pan-India parcel shipping,
-            and WhatsApp concierge orders.
+            Everything you need to know about Nirai Boutique fashion accessories, hair clips,
+            Pan-India parcel shipping, and WhatsApp orders.
           </p>
         </div>
 

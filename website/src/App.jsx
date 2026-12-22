@@ -296,8 +296,7 @@ export default function App() {
                 />
 
                 <AtelierStory
-                  atelierImage={siteMedia['atelier-jewelry']}
-                  onExploreRings={() => navigate('/rings')}
+                  onExploreShop={() => navigate('/shop')}
                 />
 
                 <StoreFaqSection />
@@ -325,10 +324,50 @@ export default function App() {
           />
 
           <Route
+            path="/bracelets"
+            element={
+              <ShopPage
+                presetCategory="Bracelets & Cuffs"
+                products={products}
+                loading={loading}
+                searchQuery={searchQuery}
+                onSearchChange={setSearchQuery}
+                wishlistIds={wishlistIds}
+                onToggleSave={handleToggleSave}
+                onQuickAdd={handleAddToCart}
+                onOpenDetail={(product, color) => {
+                  setInspectedProduct(product)
+                  setInspectedColor(color)
+                }}
+              />
+            }
+          />
+
+          <Route
             path="/bangles"
             element={
               <ShopPage
-                presetCategory="Bangles & Bracelets"
+                presetCategory="Bracelets & Cuffs"
+                products={products}
+                loading={loading}
+                searchQuery={searchQuery}
+                onSearchChange={setSearchQuery}
+                wishlistIds={wishlistIds}
+                onToggleSave={handleToggleSave}
+                onQuickAdd={handleAddToCart}
+                onOpenDetail={(product, color) => {
+                  setInspectedProduct(product)
+                  setInspectedColor(color)
+                }}
+              />
+            }
+          />
+
+          <Route
+            path="/chains"
+            element={
+              <ShopPage
+                presetCategory="Chains & Pendants"
                 products={products}
                 loading={loading}
                 searchQuery={searchQuery}
@@ -348,7 +387,7 @@ export default function App() {
             path="/necklaces"
             element={
               <ShopPage
-                presetCategory="Necklaces"
+                presetCategory="Chains & Pendants"
                 products={products}
                 loading={loading}
                 searchQuery={searchQuery}
@@ -368,7 +407,47 @@ export default function App() {
             path="/rings"
             element={
               <ShopPage
-                presetCategory="Rings"
+                presetCategory="Rings & Anklets"
+                products={products}
+                loading={loading}
+                searchQuery={searchQuery}
+                onSearchChange={setSearchQuery}
+                wishlistIds={wishlistIds}
+                onToggleSave={handleToggleSave}
+                onQuickAdd={handleAddToCart}
+                onOpenDetail={(product, color) => {
+                  setInspectedProduct(product)
+                  setInspectedColor(color)
+                }}
+              />
+            }
+          />
+
+          <Route
+            path="/anklets"
+            element={
+              <ShopPage
+                presetCategory="Rings & Anklets"
+                products={products}
+                loading={loading}
+                searchQuery={searchQuery}
+                onSearchChange={setSearchQuery}
+                wishlistIds={wishlistIds}
+                onToggleSave={handleToggleSave}
+                onQuickAdd={handleAddToCart}
+                onOpenDetail={(product, color) => {
+                  setInspectedProduct(product)
+                  setInspectedColor(color)
+                }}
+              />
+            }
+          />
+
+          <Route
+            path="/hair-accessories"
+            element={
+              <ShopPage
+                presetCategory="Hair Accessories"
                 products={products}
                 loading={loading}
                 searchQuery={searchQuery}
