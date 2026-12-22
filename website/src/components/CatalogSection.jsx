@@ -16,7 +16,7 @@ export function CatalogSection({
   return (
     <section id="catalog" className="catalog-section">
       <div className="container">
-        <div className="section-header" style={{ marginBottom: '2.25rem' }}>
+        <div className="section-header" style={{ marginBottom: '2.25rem' }} data-reveal>
           <div>
             <span className="eyebrow" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem' }}>
               <SparklesIcon size={13} /> Trending Picks
@@ -49,7 +49,7 @@ export function CatalogSection({
           </div>
         ) : (
           <>
-            <div className="products-grid">
+            <div className="products-grid" data-reveal>
               {products.map((product) => (
                 <ProductCard
                   key={product.id}

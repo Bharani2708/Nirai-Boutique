@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
-import { Route, Routes, Navigate, useNavigate } from 'react-router-dom'
+import { Route, Routes, Navigate, useLocation, useNavigate } from 'react-router-dom'
 import { AtelierStory } from './components/AtelierStory'
+import { BoutiqueIntro } from './components/BoutiqueIntro'
 import { CartDrawer } from './components/CartDrawer'
 import { CatalogSection } from './components/CatalogSection'
 import { CategoryEditorial } from './components/CategoryEditorial'
@@ -22,6 +23,7 @@ import { OrdersPage } from './pages/OrdersPage'
 import { ProfilePage } from './pages/ProfilePage'
 import { ShopPage } from './pages/ShopPage'
 import { apiFetch, subscribeStoreEvents } from './utils/api'
+import { useScrollReveal } from './utils/useScrollReveal'
 
 function readStorage(key, fallback) {
   try {
@@ -35,6 +37,7 @@ function readStorage(key, fallback) {
 export default function App() {
   const { isAuthenticated } = useAuth()
   const navigate = useNavigate()
+  const location = useLocation()
 
   const [products, setProducts] = useState(INITIAL_PRODUCTS)
   const [siteMedia, setSiteMedia] = useState(INITIAL_SITE_MEDIA)
@@ -242,9 +245,11 @@ export default function App() {
   }
 
   const cartCount = cart.reduce((sum, item) => sum + item.quantity, 0)
+  useScrollReveal(`${location.pathname}:${products.length}`)
 
   return (
     <div>
+      {location.pathname === '/' && <BoutiqueIntro />}
       <SeoManager products={products} />
       <Navbar
         cartCount={cartCount}

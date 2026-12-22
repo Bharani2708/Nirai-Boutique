@@ -15,23 +15,23 @@ export function HeroSection({ heroImage, featuredProduct, onExplore, onOpenFeatu
 
       <div className="container hero-grid">
         <div className="hero-copy">
-          <div className="hero-edition-pill">
+          <div className="hero-edition-pill hero-stagger-1">
             <SparklesIcon size={14} />
             <span>Nirai Boutique · Fashion &amp; Accessories</span>
           </div>
 
-          <h1 className="hero-title">
+          <h1 className="hero-title hero-stagger-2">
             Nirai Boutique — <em>Anti-Tarnish</em> Accessories &amp; <span className="hero-title-accent">Everyday Style.</span>
           </h1>
 
-          <p className="hero-description">
+          <p className="hero-description hero-stagger-3">
             Welcome to Nirai Boutique — shop waterproof 316L stainless steel chains, trendy
             bracelets &amp; cuffs, minimalist rings, Korean studs, anklets, and pastel hair claw
             clips with direct WhatsApp ordering &amp; Pan-India parcel dispatch.
           </p>
 
-          <div className="hero-actions">
-            <button type="button" className="btn-primary" onClick={onExplore}>
+          <div className="hero-actions hero-stagger-4">
+            <button type="button" className="btn-primary btn-shimmer" onClick={onExplore}>
               <DiamondIcon size={16} />
               Shop All Accessories
               <ArrowRightIcon size={15} />
@@ -42,7 +42,7 @@ export function HeroSection({ heroImage, featuredProduct, onExplore, onOpenFeatu
             </a>
           </div>
 
-          <div className="hero-meta-strip">
+          <div className="hero-meta-strip hero-stagger-5">
             <div className="hero-meta-card amber">
               <div className="hero-meta-icon">
                 <AwardIcon size={18} />
@@ -75,12 +75,24 @@ export function HeroSection({ heroImage, featuredProduct, onExplore, onOpenFeatu
           </div>
         </div>
 
-        <div className="hero-visual">
+        <div className="hero-visual hero-stagger-visual">
+          <svg
+            className="hero-orbit-bangle"
+            viewBox="0 0 180 180"
+            fill="none"
+            aria-hidden="true"
+          >
+            <circle cx="90" cy="90" r="78" stroke="#7C2D12" strokeOpacity="0.16" strokeWidth="2.5" strokeDasharray="10 8" />
+            <circle cx="90" cy="90" r="64" stroke="#B45309" strokeOpacity="0.22" strokeWidth="6" />
+            <circle cx="90" cy="26" r="5" fill="#FAF7F2" stroke="#7C2D12" strokeWidth="2" />
+            <circle cx="154" cy="90" r="5" fill="#FAF7F2" stroke="#B45309" strokeWidth="2" />
+          </svg>
+
           <div className="hero-image-frame">
             {heroImage ? (
               <img
                 src={heroImage}
-                alt="Nirai Boutique anti-tarnish stainless steel chains, bracelets, Korean studs, and fashion accessories"
+                alt="Young Indian woman wearing Nirai Boutique embroidered kurti, pearl hair clip, Korean pearl earrings, dainty chain, and clover cuff bracelet"
                 fetchPriority="high"
                 decoding="async"
               />

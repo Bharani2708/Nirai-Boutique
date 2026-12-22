@@ -1886,6 +1886,358 @@ a {
   to { transform: translateX(0); }
 }
 
+@keyframes bangleRollAcross {
+  0% {
+    opacity: 0;
+    transform: translateX(-150px) rotate(-540deg) scale(0.84);
+  }
+  20% {
+    opacity: 1;
+  }
+  78% {
+    opacity: 1;
+    transform: translateX(10px) rotate(16deg) scale(1.03);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0) rotate(0deg) scale(1);
+  }
+}
+
+@keyframes crestBloom {
+  0% {
+    opacity: 0;
+    transform: scale(0.35);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes trackShimmer {
+  0% {
+    transform: scaleX(0);
+    opacity: 0.3;
+  }
+  70% {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+  100% {
+    transform: scaleX(1);
+    opacity: 0.45;
+  }
+}
+
+@keyframes introWordmarkRise {
+  0% {
+    opacity: 0;
+    transform: translateY(14px);
+    letter-spacing: 0.24em;
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+    letter-spacing: 0.14em;
+  }
+}
+
+@keyframes heroFadeUp {
+  0% {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes heroImageSettle {
+  0% {
+    opacity: 0;
+    transform: scale(0.96) translateY(16px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes orbitSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes floatCard {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-7px); }
+}
+
+@keyframes buttonSheen {
+  0% { left: -75%; }
+  100% { left: 135%; }
+}
+
+/* Signature Rolling Bangle Opening Curtain */
+.boutique-intro-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 95;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  pointer-events: auto;
+}
+
+.intro-curtain-left,
+.intro-curtain-right {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50.5%;
+  background: radial-gradient(circle at center, #FFFFFF 0%, #FAF7F2 62%, #F5EFE6 100%);
+  transition: transform 0.72s cubic-bezier(0.77, 0, 0.18, 1);
+  z-index: 1;
+}
+
+.intro-curtain-left {
+  left: 0;
+  border-right: 1px solid rgba(124, 45, 18, 0.12);
+}
+
+.intro-curtain-right {
+  right: 0;
+  border-left: 1px solid rgba(124, 45, 18, 0.12);
+}
+
+.boutique-intro-overlay.is-opening {
+  pointer-events: none;
+}
+
+.boutique-intro-overlay.is-opening .intro-curtain-left {
+  transform: translateX(-104%);
+}
+
+.boutique-intro-overlay.is-opening .intro-curtain-right {
+  transform: translateX(104%);
+}
+
+.intro-stage {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 1.5rem;
+  transition: opacity 0.45s ease, transform 0.55s var(--ease-editorial);
+}
+
+.boutique-intro-overlay.is-opening .intro-stage {
+  opacity: 0;
+  transform: scale(1.06);
+}
+
+.intro-track {
+  position: relative;
+  width: min(320px, 78vw);
+  height: 2px;
+  margin-bottom: -62px;
+  pointer-events: none;
+}
+
+.intro-track-line {
+  width: 100%;
+  height: 2px;
+  transform-origin: left center;
+  background: linear-gradient(90deg, transparent 0%, #D97706 45%, #7C2D12 100%);
+  animation: trackShimmer 1.05s var(--ease-editorial) forwards;
+}
+
+.intro-bangle-roller {
+  position: relative;
+  width: 120px;
+  height: 120px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: bangleRollAcross 1.08s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  filter: drop-shadow(0 14px 24px rgba(124, 45, 18, 0.18));
+}
+
+.intro-bangle-svg {
+  width: 100%;
+  height: 100%;
+}
+
+.intro-crest-reveal {
+  position: absolute;
+  width: 72px;
+  height: 72px;
+  border-radius: 999px;
+  object-fit: cover;
+  border: 2px solid #FAF7F2;
+  opacity: 0;
+  animation: crestBloom 0.52s var(--ease-editorial) 0.72s forwards;
+}
+
+.intro-brand-lockup {
+  margin-top: 1.35rem;
+  opacity: 0;
+  animation: introWordmarkRise 0.6s var(--ease-editorial) 0.85s forwards;
+}
+
+.intro-brand-name {
+  font-family: var(--font-serif);
+  font-size: clamp(1.75rem, 4.5vw, 2.5rem);
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #1C1917;
+}
+
+.intro-brand-tag {
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: #7C2D12;
+  margin-top: 0.28rem;
+}
+
+.intro-skip-btn {
+  position: absolute;
+  right: 1.5rem;
+  bottom: 1.5rem;
+  z-index: 3;
+  padding: 0.45rem 0.95rem;
+  border-radius: 999px;
+  background-color: rgba(255, 255, 255, 0.9);
+  border: 1px solid #E7E5E4;
+  color: #57534E;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.intro-skip-btn:hover {
+  border-color: #7C2D12;
+  color: #7C2D12;
+}
+
+/* Landing Hero & Scroll Animations */
+.hero-stagger-1 { opacity: 0; animation: heroFadeUp 0.65s var(--ease-editorial) 0.06s forwards; }
+.hero-stagger-2 { opacity: 0; animation: heroFadeUp 0.72s var(--ease-editorial) 0.14s forwards; }
+.hero-stagger-3 { opacity: 0; animation: heroFadeUp 0.72s var(--ease-editorial) 0.22s forwards; }
+.hero-stagger-4 { opacity: 0; animation: heroFadeUp 0.72s var(--ease-editorial) 0.3s forwards; }
+.hero-stagger-5 { opacity: 0; animation: heroFadeUp 0.75s var(--ease-editorial) 0.38s forwards; }
+.hero-stagger-visual { opacity: 0; animation: heroImageSettle 0.85s var(--ease-editorial) 0.18s forwards; }
+
+.hero-orbit-bangle {
+  position: absolute;
+  top: -34px;
+  right: -34px;
+  width: 156px;
+  height: 156px;
+  pointer-events: none;
+  animation: orbitSpin 26s linear infinite;
+  z-index: 0;
+}
+
+.hero-image-frame {
+  z-index: 1;
+}
+
+.hero-caption-card {
+  z-index: 2;
+  animation: floatCard 5.2s ease-in-out infinite;
+}
+
+.btn-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-shimmer::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -75%;
+  width: 45%;
+  height: 100%;
+  background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.32), transparent);
+  transform: skewX(-20deg);
+}
+
+.btn-shimmer:hover::after {
+  animation: buttonSheen 0.75s ease;
+}
+
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 0.72s var(--ease-editorial) var(--reveal-delay, 0ms),
+    transform 0.72s var(--ease-editorial) var(--reveal-delay, 0ms);
+}
+
+[data-reveal].is-revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.products-grid[data-reveal] {
+  opacity: 1;
+  transform: none;
+}
+
+.products-grid[data-reveal] .product-card {
+  opacity: 0;
+  transform: translateY(22px);
+  transition:
+    opacity 0.65s var(--ease-editorial),
+    transform 0.65s var(--ease-editorial),
+    box-shadow 0.3s var(--ease-editorial),
+    border-color 0.25s ease;
+}
+
+.products-grid[data-reveal].is-revealed .product-card {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.products-grid[data-reveal].is-revealed .product-card:nth-child(2) { transition-delay: 70ms; }
+.products-grid[data-reveal].is-revealed .product-card:nth-child(3) { transition-delay: 140ms; }
+.products-grid[data-reveal].is-revealed .product-card:nth-child(4) { transition-delay: 210ms; }
+.products-grid[data-reveal].is-revealed .product-card:nth-child(5) { transition-delay: 260ms; }
+.products-grid[data-reveal].is-revealed .product-card:nth-child(6) { transition-delay: 310ms; }
+
+@media (prefers-reduced-motion: reduce) {
+  .boutique-intro-overlay,
+  .hero-orbit-bangle,
+  .hero-caption-card {
+    animation: none !important;
+  }
+  .hero-stagger-1,
+  .hero-stagger-2,
+  .hero-stagger-3,
+  .hero-stagger-4,
+  .hero-stagger-5,
+  .hero-stagger-visual,
+  [data-reveal],
+  .products-grid[data-reveal] .product-card {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
 /* Mobile Slide-Out Navigation Side Panel */
 .mobile-nav-backdrop {
   z-index: 70;
@@ -2087,7 +2439,14 @@ a {
     order: -1;
   }
   .hero-image-frame {
-    aspect-ratio: 16 / 10.5;
+    aspect-ratio: 4 / 3.5;
+    max-height: 330px;
+  }
+  .hero-orbit-bangle {
+    width: 112px;
+    height: 112px;
+    top: -18px;
+    right: -14px;
   }
   .product-modal-media {
     min-height: 0;
@@ -2190,6 +2549,7 @@ a {
     padding: 0.85rem 1rem;
     display: flex;
     flex-direction: column;
+    animation: none;
   }
   .hero-meta-strip {
     grid-template-columns: 1fr;

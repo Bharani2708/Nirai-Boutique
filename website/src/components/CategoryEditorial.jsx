@@ -51,7 +51,7 @@ const CATEGORY_META = [
 export function CategoryEditorial({ media = {}, products = [] }) {
   return (
     <>
-      <div className="atelier-ribbon">
+      <div className="atelier-ribbon" data-reveal>
         <div className="container atelier-ribbon-grid">
           <div className="atelier-ribbon-item amber">
             <span className="ribbon-icon"><AwardIcon size={16} /></span>
@@ -74,7 +74,7 @@ export function CategoryEditorial({ media = {}, products = [] }) {
 
       <section className="section-block">
         <div className="container">
-          <div className="section-header">
+          <div className="section-header" data-reveal>
             <div>
               <span className="eyebrow" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem' }}>
                 <DiamondIcon size={13} /> Fashion &amp; Accessories
@@ -88,7 +88,7 @@ export function CategoryEditorial({ media = {}, products = [] }) {
           </div>
 
           <div className="categories-grid">
-            {CATEGORY_META.map((cat) => {
+            {CATEGORY_META.map((cat, idx) => {
               const catProducts = products.filter((p) => cat.matchCategories.includes(p.category))
               const imgSrc = media[cat.mediaKey] || catProducts[0]?.image || ''
               const countLabel =
@@ -101,6 +101,8 @@ export function CategoryEditorial({ media = {}, products = [] }) {
                   key={cat.name}
                   to={cat.path}
                   className={`category-card tone-${cat.tone}`}
+                  data-reveal
+                  style={{ '--reveal-delay': `${idx * 80}ms` }}
                 >
                   <div className="category-card-img-wrap">
                     {imgSrc ? (

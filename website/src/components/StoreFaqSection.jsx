@@ -23,7 +23,7 @@ export function StoreFaqSection() {
   return (
     <section id="faq" className="faq-section" aria-labelledby="faq-heading">
       <div className="container">
-        <div className="section-header" style={{ marginBottom: '2rem' }}>
+        <div className="section-header" style={{ marginBottom: '2rem' }} data-reveal>
           <div>
             <span className="eyebrow" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem' }}>
               <SparklesIcon size={13} /> Boutique Guide
@@ -39,8 +39,13 @@ export function StoreFaqSection() {
         </div>
 
         <div className="faq-grid">
-          {STORE_FAQS.map((item) => (
-            <article key={item.q} className="faq-card">
+          {STORE_FAQS.map((item, idx) => (
+            <article
+              key={item.q}
+              className="faq-card"
+              data-reveal
+              style={{ '--reveal-delay': `${idx * 75}ms` }}
+            >
               <h3>{item.q}</h3>
               <p>{item.a}</p>
             </article>
