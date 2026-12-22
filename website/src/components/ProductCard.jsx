@@ -86,6 +86,21 @@ export function ProductCard({
           ))}
           <span className="swatch-name">{activeColor}</span>
         </div>
+
+        <button
+          type="button"
+          className="mobile-card-cta"
+          onClick={() => {
+            if ((product.sizes || []).length <= 1) {
+              onQuickAdd(product, product.sizes?.[0] || 'One Size', activeColor)
+            } else {
+              onOpenDetail(product, activeColor)
+            }
+          }}
+        >
+          <BagIcon size={13} />
+          <span>{(product.sizes || []).length <= 1 ? 'Add to Bag' : 'Select Size'}</span>
+        </button>
       </div>
     </article>
   )

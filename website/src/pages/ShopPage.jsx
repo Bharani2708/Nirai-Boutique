@@ -172,14 +172,14 @@ export function ShopPage({
     sortOrder,
   ])
 
-  const hasActiveFilters =
-    activeCategory !== 'All' ||
-    Boolean(searchQuery.trim()) ||
-    priceBucket !== 'all' ||
-    minPrice !== '' ||
-    maxPrice !== '' ||
-    selectedColors.length > 0 ||
-    inStockOnly
+  const activeFilterCount =
+    (activeCategory !== 'All' ? 1 : 0) +
+    (searchQuery.trim() ? 1 : 0) +
+    (priceBucket !== 'all' || minPrice !== '' || maxPrice !== '' ? 1 : 0) +
+    selectedColors.length +
+    (inStockOnly ? 1 : 0)
+
+  const hasActiveFilters = activeFilterCount > 0
 
   return (
     <section className="shop-shell">
@@ -217,7 +217,11 @@ export function ShopPage({
               className="btn-secondary shop-mobile-filter-btn"
               onClick={() => setMobileFiltersOpen((v) => !v)}
             >
-              {mobileFiltersOpen ? 'Hide Filters' : 'Filters'}
+              {mobileFiltersOpen
+                ? 'Hide Filters'
+                : activeFilterCount > 0
+                  ? `Filters (${activeFilterCount})`
+                  : 'Filters'}
             </button>
           </div>
 
@@ -255,16 +259,34 @@ export function ShopPage({
 
         {/* Flipkart-style 2-Column Sidebar + Products Grid */}
         <div className="shop-layout">
-          <aside className={`shop-filters-panel ${mobileFiltersOpen ? 'open' : ''}`}>
+          {mobileFiltersOpen && (
+            <div
+              className="shop-filter-backdrop"
+              onClick={() => setMobileFiltersOpen(false)}
+              aria-hidden="true"
+            />
+          )}
+
+          <aside className={`shop-filters-panel ${mobileFiltersOpen ? 'open' : ''}`} aria-label="Product Filters">
             <div className="shop-filter-head">
               <span style={{ fontWeight: 700, fontSize: '0.95rem', display: 'inline-flex', alignItems: 'center', gap: '0.4rem' }}>
                 <DiamondIcon size={15} /> Filters
               </span>
-              {hasActiveFilters && (
-                <button type="button" className="text-link-muted" onClick={clearAllFilters}>
-                  Clear All
+              <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.75rem' }}>
+                {hasActiveFilters && (
+                  <button type="button" className="text-link-muted" onClick={clearAllFilters}>
+                    Clear All
+                  </button>
+                )}
+                <button
+                  type="button"
+                  className="shop-filter-close-btn"
+                  onClick={() => setMobileFiltersOpen(false)}
+                  aria-label="Close filters"
+                >
+                  <CloseIcon size={17} />
                 </button>
-              )}
+              </div>
             </div>
 
             {/* Category Filter */}
@@ -355,7 +377,7 @@ export function ShopPage({
             )}
 
             {/* Availability */}
-            <div className="shop-filter-group" style={{ borderBottom: 'none', paddingBottom: 0 }}>
+            <div className="shop-filter-group" style={{ borderBottom: 'none', paddingBottom: 0, marginBottom: 0 }}>
               <div className="shop-filter-title">Availability</div>
               <label className="shop-filter-option">
                 <input
@@ -366,6 +388,14 @@ export function ShopPage({
                 <span>In Stock Only</span>
               </label>
             </div>
+
+            <button
+              type="button"
+              className="btn-primary shop-mobile-apply-btn"
+              onClick={() => setMobileFiltersOpen(false)}
+            >
+              Show {filteredProducts.length} {filteredProducts.length === 1 ? 'Piece' : 'Pieces'}
+            </button>
           </aside>
 
           {/* Right Product Results */}
@@ -379,7 +409,7 @@ export function ShopPage({
                   </button>
                 )}
                 {searchQuery.trim() && (
-                  <button type="button" className="active-chip" onClick={() => onSearchChange('')}>
+                  <button type="button" className="active-chip" onClick={clearSearch}>
                     <span>Search: &ldquo;{searchQuery.trim()}&rdquo;</span>
                     <CloseIcon size={12} />
                   </button>

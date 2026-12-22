@@ -77,20 +77,18 @@ export function ProductModal({
             </div>
           </div>
 
-          <div className="option-group" style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
-            <div className="qty-stepper" style={{ height: 48 }}>
+          <div className="option-group product-modal-actions">
+            <div className="qty-stepper product-modal-qty">
               <button
                 type="button"
-                style={{ width: 38, height: '100%' }}
                 onClick={() => setQuantity((q) => Math.max(1, q - 1))}
                 aria-label="Decrease quantity"
               >
                 <MinusIcon size={14} />
               </button>
-              <span style={{ minWidth: 32 }}>{quantity}</span>
+              <span>{quantity}</span>
               <button
                 type="button"
-                style={{ width: 38, height: '100%' }}
                 onClick={() => setQuantity((q) => Math.min(10, q + 1))}
                 aria-label="Increase quantity"
               >
@@ -100,8 +98,7 @@ export function ProductModal({
 
             <button
               type="button"
-              className="btn-primary"
-              style={{ flex: 1, height: 48 }}
+              className="btn-primary product-modal-add-btn"
               onClick={() => {
                 onAddToCart(product, selectedSize, selectedColor, quantity)
                 onClose()
@@ -112,8 +109,7 @@ export function ProductModal({
 
             <button
               type="button"
-              className="btn-secondary"
-              style={{ padding: '0 0.95rem', height: 48 }}
+              className="btn-secondary product-modal-wish-btn"
               onClick={() => onToggleSave(product)}
               aria-label={isSaved ? 'Remove from wishlist' : 'Save to wishlist'}
             >
